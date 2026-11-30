@@ -34,7 +34,7 @@
 
 ## Vēl izdarāmais (nepabeigtās lietas)
 
-1. Detalizēti sagatavot 6. nodarbības piemērus un uzdevumus.
+1. Pārbaudīt 6.–7. nodarbības piemērus un uzdevumus pirms nodarbības; materiāli ir sagatavoti.
 2. HTML lokālie un publicētie paraugi sagatavoti 8. nodarbībai; pirms lekcijas pārbaudīt GitHub Pages pieejamību.
 3. Sagatavot mazu, atkārtojamu JSON/API notebook, pārbaudīt ārējās API pieejamību un nodrošināt lokālu JSON rezerves piemēru.
 4. Paplašināt SQLite uzdevumu ar parametrizētu SQL, vienkāršiem datu integritātes principiem un kļūdām.
@@ -45,5 +45,5 @@
 **Svarīgi:** šī sadaļa ir publiska. Privātas studentu atzīmes, risinājumi, apmeklējuma dati un videokonferenču saites šeit neglabājas.
 
 - [6. nodarbības plāns (2026-12-01)](2026-12-01_lesson06_instructor_plan.md)
-- [7. nodarbības plāns (2026-12-03)](2026-12-03_lesson07_instructor_plan.md)
+- [7. nodarbības plāns (2026-12-03)](2026-12-03_lesson07_instructor_plan.md) · [Dzīvā programmēšana](../lessons/07_notebooks_json/live_coding/README.md)
 - [8. nodarbības plāns (2026-12-08)](2026-12-08_lesson08_instructor_plan.md) · [Dzīvā programmēšana](../lessons/08_html_scraping/live_coding/README.md)
