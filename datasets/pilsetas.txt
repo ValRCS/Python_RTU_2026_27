@@ -3,3 +3,4 @@ Liepāja
 Cēsis
 Rīga
 Jelgava
+Ogre
