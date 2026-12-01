@@ -15,3 +15,11 @@ Aprēķini min, max, vidējo; izdrukā grāmatas zem 30 EUR augošā cenu secīb
 Izveido output mapi, saglabā JSON vai CSV ar galveni name,price. Nolasi rezultātu atpakaļ un pārbaudi 6 ierakstus. Padoms: json.dump / json.load vai csv.DictWriter / DictReader; encoding="utf-8", CSV newline="".
 
 Pēc patstāvīga mēģinājuma: [paraugrisinājums](solutions.py), [papildu uzdevumi](bonus.md). Pārbaudi savu programmu arī ar tukšu HTML.
+
+## B līmenis — pēc pamata uzdevumiem
+
+Pievieno kategorijas un saites, grupē cenas, izveido lietotāja cenu filtru, analizē dzīvokļus vai izveido diagrammu. Skatīt [papildu uzdevumus](bonus.md). Pamata 45 minūšu darba laikā pietiek ar A līmeni; ja nepieciešams, izpildi vismaz 1–2 un saglabā JSON ar palīdzību.
+
+## C līmenis — jauns datu avots
+
+[Rīgas pasākumi](../../datasets/riga_events.html) · [starter](events_starter.py) · [risinājums pēc mēģinājuma](events_solution.py). Atrodi selektorus patstāvīgi. Iegūsti nosaukumu, vietu, datumu (datetime atribūts), cenu; atlasi bezmaksas pasākumus, aprēķini statistiku un eksportē. Sagaidāmi 5 ieraksti, 2 bezmaksas, 37.50 EUR kopā, 7.50 EUR vidēji.

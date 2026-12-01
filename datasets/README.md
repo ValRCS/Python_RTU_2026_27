@@ -24,3 +24,8 @@
 - [sales.csv](sales.csv) — ģenerēti 60 fiktīvi ieraksti; vienas preces cena EUR, ieņēmumi 372.00 EUR.
 - [sample_texts](sample_texts/) — divi mākslīgi teksti; Rīga 2 un 1 rindā.
 - [rainis.txt](rainis.txt), [veidenbaums.txt](veidenbaums.txt) — mācību fragmenti (līdz 80 sākuma rindām) no [2024/25 kursa datnēm](https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_12_paths_folders_file_reading_writing). Autori Rainis un Eduards Veidenbaums, publiskā domēna literārie darbi; sākotnējais izdevums/transkripcijas avots agrākajā repozitorijā nav norādīts. Nav kritiski pārbaudīts izdevums. UTF-8.
+
+### 8. nodarbība — papildu dati
+
+- [book_catalog_incomplete.html](book_catalog_incomplete.html): 6 preces, 2 derīgas, 4 izlaistas.
+- [riga_events.html](riga_events.html): 5 fiktīvi pasākumi, 2 bezmaksas, kopā 37.50 EUR. Atšķirīga HTML struktūra patstāvīgam darbam.

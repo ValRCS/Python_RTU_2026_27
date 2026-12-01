@@ -20,7 +20,7 @@
 | 20:00–20:20 | catalog_scraper.py, 06/08/09: funkcijas, skaitļu konversija, eksports, kļūdas, testēšana. |
 | 20:20–21:05 | 4 patstāvīgi uzdevumi (7+10+13+15 min). |
 | 21:05–21:15 | Apspried risinājumus un pārbaudes; parādi vismaz vienu kļūdu. |
-| 21:15–21:40 | 15 min pandas.read_html; 10 min dinamiskas lapas, atbildīga ieguve, REST API ievads. |
+| 21:15–21:40 | 10 min pandas.read_html; 15 min dinamiskas lapas, atbildīga ieguve, REST API ievads. |
 
 ## Dzīvās programmēšanas scenārijs
 1. Pārlūkā atver book_catalog.html un Inspect vienu produktu. Parādi, ka h2 nav pašas cenas tags; klase nav ID. Network cilnē apskati dokumenta pieprasījumu.
@@ -49,3 +49,16 @@
 
 ## Iepriekšējie gadi un drošība
 [topic_15_web_scraping](https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_15_web_scraping): WebScraping koncepti, Apartments un Tractor cenu analīze, Pandas tabulas; SS.com un Selenium tikai atsaucei. Vecajos piemēros papildini timeout un statusa pārbaudi; nepaļaujies uz fiksētu tabulas indeksu. Neizmanto personas datus vai piekļuves apiešanu. robots.txt nav vispārēja juridiska atļauja; pārbaudi lietošanas noteikumus, API alternatīvas un slodzi.
+
+## V2 — demonstrāciju karte un kontrolpunkti
+
+Visi [paplašinātie live coding faili](../lessons/08_html_scraping/live_coding/README.md) ir izpildāmi; nav obligāti visi jādemonstrē. 18:25 — 03 HTML; 18:50 — 04 HTTP; 19:10 — 05/06/07; 19:40 — 08/09; 20:00 — 10/11/12; 21:15 — 13 tikai tad, ja pietiek laika. Katrā posmā vispirms paredzi rezultātu, tad izpildi un paskaidro tipu.
+
+- 05/06: 6 h2, 6 .price, 1 #catalog, 0 .missing; None pret tukšu kolekciju.
+- 08: parādi Tag → str → float, tad list[dict]. 6 ieraksti, 160.70 EUR.
+- 10: salīdzini zip ar atlasi katra article ietvaros; 2 derīgi, 4 izlaisti. Atver publisko nepilnīgo katalogu.
+- 11: JSON atgriež skaitļus; CSV DictReader atgriež virknes. Vienkāršotajai shēmai 2 lauki, pilnajai 4.
+- 12: funkcijas ievade ir HTML str; testē bez tīkla. Ja kavējamies, izlaid pandas un paplašinātos selektorus.
+- 20:20–21:05: A līmenis kā iepriekš. B — kategorijas, cenu filtrs, dzīvokļi, matplotlib. C — jauna Rīgas pasākumu lapa: 5 ieraksti, 2 bezmaksas, 37.50 EUR. Lēnākiem 1–2 un viens eksports ar palīdzību. Ātrākiem pārbaudi, vai viņi var izskaidrot pašu atrastos selektorus.
+
+Pēc nodarbības: salīdzini response.text/BeautifulSoup ar nākamās nodarbības response.json()/list/dict. Nepieprasi no studentiem Selenium, Playwright vai pandas instalāciju pamatuzdevumam.

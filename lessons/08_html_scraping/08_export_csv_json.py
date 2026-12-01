@@ -13,4 +13,9 @@ with (output / "books.csv").open("w", encoding="utf-8", newline="") as file:
     writer.writerows(products)
 with (output / "books.json").open(encoding="utf-8") as file:
     assert json.load(file) == products
-print("Saglabāti ieraksti:", len(products))
+with (output / "books.csv").open(encoding="utf-8", newline="") as file:
+    rows = list(csv.DictReader(file))
+for row in rows:
+    row["price"] = float(row["price"])
+assert rows == products
+print("Saglabāti un pārbaudīti ieraksti:", len(products))

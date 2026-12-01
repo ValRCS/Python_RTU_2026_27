@@ -37,3 +37,10 @@ Ja pakotņu nav, atkomentē %pip šūnu. Iekļautie HTML dati darbojas bez augš
 Izmanto mācību katalogu un fiktīvos dzīvokļus. Pirms ārējas vietnes automatizētas ieguves pārbaudi noteikumus, robots.txt, datu izmantošanas tiesības; dod priekšroku API vai lejupielādei. Neapej piekļuves ierobežojumus. [Requests](https://requests.readthedocs.io/) · [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) · [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [2024/25 piemēri](https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_15_web_scraping).
 
 [Dzīvā programmēšana](live_coding/README.md) · [Atpakaļ](../../README.md)
+
+## V2 papildinājumi
+
+- [Pakāpeniskie dzīvās programmēšanas piemēri](live_coding/README.md): 03–13, sākot no HTML teksta līdz testiem un Pandas bonusam.
+- [Nepilnīgs katalogs](../../datasets/book_catalog_incomplete.html) un [Rīgas pasākumu mini-projekts](../../exercises/08_html_scraping/README.md#c-līmenis--jauns-datu-avots).
+- Pamata uzdevumos vienkāršota shēma name/price; pilnā extract_products funkcija atgriež arī category/url. CSV galvenēm jāatbilst izvēlētajai shēmai.
+- Interaktīvā lapa papildināta ar DOM koku, metožu tabulu, selektoru vizualizāciju, kļūdainu datu sasaistes simulāciju un papildu atsaucēm.
