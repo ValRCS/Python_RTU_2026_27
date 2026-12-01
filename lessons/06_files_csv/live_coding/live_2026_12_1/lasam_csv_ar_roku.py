@@ -21,7 +21,7 @@ print(data)
 # ja mēs zinam ka pēdejā rinda ir cena tad varam tās iegūt un sasumēt kopā
 prices = [] # atkal tukšs saraksts
 with open(kludu_fails, mode="w", encoding="utf-8") as f_kludas:
-    for i, row in enumerate(data[1:], start=1):  # izlaist pirmo rindu, jo tā ir header, sākam ar otro rindu (indekss 1)
+    for i, row in enumerate(data):  
         # drošāk ielikt šeit try ja nu tomēr nav cena...
         try:
             price = float(row[-1])  # pēdējā kolonna ir cena
@@ -30,6 +30,7 @@ with open(kludu_fails, mode="w", encoding="utf-8") as f_kludas:
             print(f"Rinda {i}: Nevarēja izšķirt šo cenu no rindas: {row}")
             f_kludas.write(f"Rinda {i}: Nevarēja izšķirt šo cenu no rindas: {row}\n")
 
+# šeit būs visas korektās cenas, kuras varējām nolasīt
 print("Cenas:")
 print(prices)
 
