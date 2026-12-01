@@ -3,4 +3,5 @@ Liepāja
 Cēsis
 Rīga
 Jelgava
+Zilie kalnie
 Ogre
