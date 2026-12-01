@@ -12,7 +12,7 @@ with open(csv_fails, mode="r", encoding="utf-8") as f:
 # pārveidojam lines uz 2d masīvu
 data = [] # tipiskais paņēmies jauns tukšs saraksts (masīvs citās valodās)
 for line in lines:
-    row = line.strip().split(',')
+    row = line.strip().split(',') # problēma būtu ja ir , kaut kur pa vidu tekstā
     data.append(row)
 
 print("CSV fails nolasīts kā 2D masīvs:")
