@@ -1,4 +1,5 @@
 """No repozitorija saknes: python -m unittest discover -s lessons/07_notebooks_json -p "test_*.py" """
+import csv
 import json
 import sys
 import unittest
@@ -13,6 +14,15 @@ class JsonProcessingTests(unittest.TestCase):
     def setUp(self):
         with (ROOT / "datasets" / "expenses.json").open(encoding="utf-8") as file:
             self.expenses = json.load(file)
+
+    def test_csv_json_consistency(self):
+        with (ROOT / "datasets" / "expenses.csv").open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file))
+        for row in rows:
+            row["amount_eur"] = float(row["amount_eur"])
+        self.assertEqual(rows, self.expenses)
+        self.assertEqual(len(rows), 10)
+        self.assertAlmostEqual(sum(row["amount_eur"] for row in rows), 35.0)
 
     def test_round_trip(self):
         self.assertEqual(json.loads(json.dumps(self.expenses)), self.expenses)

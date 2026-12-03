@@ -1,3 +1,4 @@
+# Pasniedzējam: Paredzi city tipu un JSON teksta tipu. Salīdzini True/true un None/null; pārbaudi atjaunoto objektu.
 import json
 
 city = {"name": "Rīga", "capital": True, "note": None}

@@ -1,3 +1,4 @@
+# Pasniedzējam: Atšķir JSON sintakses kļūdu no neatbilstošas struktūras; pārrunā faila ceļu.
 import json
 
 for text in ['{"name": "Rīga",}', "{'name': 'Rīga'}", '{"name": "Rīga"}']:

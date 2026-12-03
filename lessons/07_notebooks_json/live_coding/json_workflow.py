@@ -1,3 +1,4 @@
+# Pasniedzējam: Atkārto funkcijas: filtrs un kategoriju kopsavilkums. Sagaidāms: food 5, 13.50 EUR, kopā 35 EUR.
 import json
 from pathlib import Path
 

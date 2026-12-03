@@ -5,6 +5,7 @@
 - [expenses.csv](expenses.csv) — izdomāti izdevumi ar galveni un desmit ierakstiem; summas izmantotas ar punktu kā decimālatdalītāju, komats ir CSV lauku atdalītājs.
 
 - [pilsetas.txt](pilsetas.txt) — piecas rindas ar Latvijas pilsētām, UTF-8; Rīga atkārtojas divreiz.
+- [expenses_live_coding.csv](expenses_live_coding.csv) — saglabātā dzīvās programmēšanas versija (14 ieraksti, atkārtojumi un nederīga cena `eiriks`). Izmanto datu tīrīšanai; kanoniskā CSV kopija atbilst JSON.
 - [expenses.json](expenses.json) — tie paši desmit izdomātie ieraksti kā CSV, `amount_eur` ir JSON skaitlis.
 - [recipes.json](recipes.json) — trīs izdomātas receptes, vārdnīca ar sarakstu un ligzdotiem sastāvdaļu sarakstiem.
 

@@ -1,3 +1,4 @@
+# Pasniedzējam: Salīdzini interpretatora ceļu terminālī un notebook. Ja imports neizdodas, pārbaudi vidi.
 import sys
 from pathlib import Path
 

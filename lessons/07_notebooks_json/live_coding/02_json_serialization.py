@@ -1,3 +1,4 @@
+# Pasniedzējam: Salīdzini noklusējuma izvadi un ensure_ascii=False. Paredzi, kāpēc kopu nevar tieši serializēt.
 import json
 
 city = {"name": "Rīga", "capital": True}

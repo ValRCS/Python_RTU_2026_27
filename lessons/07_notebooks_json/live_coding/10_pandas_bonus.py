@@ -1,3 +1,4 @@
+# Pasniedzējam: Salīdzini ar dict ciklu. groupby sadala, sum apkopo; sagaidāms 35 EUR.
 import pandas as pd
 
 df = pd.read_csv("datasets/expenses.csv")

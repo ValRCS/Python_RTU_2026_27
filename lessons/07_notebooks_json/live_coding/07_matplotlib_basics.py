@@ -1,3 +1,4 @@
+# Pasniedzējam: Paredzi augstāko temperatūru; salīdzini līniju grafiku ar kategoriju stabiņiem.
 import matplotlib.pyplot as plt
 
 days = ["Pr", "Ot", "Tr", "Ce"]

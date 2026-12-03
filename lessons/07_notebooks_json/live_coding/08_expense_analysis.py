@@ -1,3 +1,4 @@
+# Pasniedzējam: Izmanto iepriekšējo funkciju; 35 EUR kopā. Pārbaudi PNG; savefig pirms show.
 import json
 from pathlib import Path
 import matplotlib.pyplot as plt

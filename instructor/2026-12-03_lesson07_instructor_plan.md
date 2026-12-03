@@ -49,3 +49,29 @@ Atver 09_first_notebook.ipynb. Palaid otro šūnu pēc restartēšanas pirms pir
 - [Uzdevumi](../exercises/07_notebooks_json/README.md) · [Risinājumi](../exercises/07_notebooks_json/solutions.md)
 - [Interaktīvā lapa](https://valrcs.github.io/Python_RTU_2026_27/lessons/07-notebooks-json/)
 - [JSON analīzes notebook Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/09_json_files_and_analysis.ipynb)
+
+## Papildinājums — pārbaudes lapa pirms nodarbības
+
+- [ ] Atjaunini main; expenses.csv un expenses.json satur 10 ierakstus un 35 EUR. Netīrā kopija ir expenses_live_coding.csv.
+- [ ] Windows: `py -m venv .venv`, `.\.venv\Scripts\python.exe -m pip install -r lessons/07_notebooks_json/requirements.txt`.
+- [ ] macOS/Linux: `python3 -m venv .venv`, `.venv/bin/python -m pip install -r lessons/07_notebooks_json/requirements.txt`.
+- [ ] Izvēlies .venv Python interpretatoru un notebook kernel; pārbaudi `sys.executable`.
+- [ ] Palaid JSON vienībtestus; pārbaudi 09 notebook no tīra kodola, JSON un PNG failu output mapē.
+- [ ] Atver Colab rezerves saiti un pārbaudi, ka nav nepieciešams klonēt repozitoriju.
+- [ ] Sagatavo 11 notebook patstāvīgajam darbam; demonstrē TODO pārbaudi, bet nerisini uzdevumus priekšā.
+
+| Nodarbības posms | Papildmateriāls |
+|---|---|
+| JSON un ligzdotas struktūras | 07_nested_json.ipynb, 01–05 skripti |
+| Pakotnes un vide | 06_environment_diagnostics.py, 10_packages_and_environments.ipynb |
+| Kernel un šūnu secība | live_coding/09_first_notebook.ipynb |
+| Datu analīze un grafiki | 09_json_files_and_analysis.ipynb, pēc vajadzības 06_expense_analysis.ipynb |
+| Patstāvīgais darbs | 11_lesson07_independent_practice.ipynb |
+| Papildu | 12_pandas_bonus.ipynb |
+
+**Laika prioritāte:** nav jāizpilda visi notebook stundas laikā. 09 ir galvenais, 07 un 10 ir atbalsts, 12 tikai ātrākajiem. Atstāj 45 min patstāvīgajam darbam.
+
+- [10_packages_and_environments.ipynb](../lessons/07_notebooks_json/10_packages_and_environments.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/10_packages_and_environments.ipynb) — Pakotņu un vides diagnostika.
+- [11_lesson07_independent_practice.ipynb](../lessons/07_notebooks_json/11_lesson07_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/11_lesson07_independent_practice.ipynb) — Patstāvīgais darbs ar TODO un pārbaudēm.
+- [12_pandas_bonus.ipynb](../lessons/07_notebooks_json/12_pandas_bonus.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/12_pandas_bonus.ipynb) — Pandas (papildu).
+- [live_coding/09_first_notebook.ipynb](../lessons/07_notebooks_json/live_coding/09_first_notebook.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/live_coding/09_first_notebook.ipynb) — Pasniedzēja notebook.

@@ -1,3 +1,4 @@
+# Pasniedzējam: Atver JSON un izpēti ārējo dict, tad list. Atrodi burkānu pa vienam indeksam; sagaidāmas divas ātrās receptes.
 import json
 
 with open("datasets/recipes.json", encoding="utf-8") as file:

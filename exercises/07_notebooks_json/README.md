@@ -2,6 +2,8 @@
 
 Izmanto vienu notebook vidi (VS Code vai Colab). 7.1–7.2 neprasa ārējas pakotnes. Skriptus palaid no repozitorija saknes; avota failus nemaini. Ja instalācija neizdodas, 7.4 sāc ar dotajām summām vai lieto Colab.
 
+**Notebook veidne:** [GitHub](../../lessons/07_notebooks_json/11_lesson07_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/07_notebooks_json/11_lesson07_independent_practice.ipynb). TODO šūnas sākotnēji ir nepabeigtas; aizpildi un palaid pārbaudes.
+
 ## 7.1. Personīgā grāmatu kolekcija (10 min)
 
 Izveido trīs grāmatu vārdnīcas (title, author, year, read). Saglabā output/books.json, nolasi, ar assert pārbaudi vienādību.
