@@ -14,6 +14,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MULTILINE_EXAMPLE_IDS = {
+    "10-sqlite": (
+        "l10-connect", "l10-schema", "l10-pragma", "l10-crud", "l10-select",
+        "l10-group", "l10-params", "l10-tx", "l10-import", "l10-join", "l10-index",
+    ),
     "01-introduction": (
         "c-hello", "c-vars", "c-input", "c-temp",
     ),

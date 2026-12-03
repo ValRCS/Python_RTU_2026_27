@@ -1,0 +1,35 @@
+name: Lesson 10 verification
+on:
+  push:
+    paths:
+      - 'lessons/10_sqlite/**'
+      - 'exercises/10_sqlite/**'
+      - 'docs/lessons/10-sqlite/**'
+      - 'docs/assets/js/lesson10.js'
+      - 'datasets/api_todos_sample.json'
+      - 'docs/datasets/api_todos_sample.json'
+      - 'tests/test_lesson10*'
+      - 'tests/test_docs_code_blocks.py'
+      - '.github/workflows/lesson10-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: SQLite unit tests
+        run: python -m unittest discover -s lessons/10_sqlite -p 'test_*.py' -v
+      - name: Integration and HTML tests
+        run: |
+          python -m unittest discover -s tests -p 'test_lesson10_integration.py' -v
+          python -m unittest discover -s tests -p 'test_docs_code_blocks.py' -v
+      - name: Browser simulation tests
+        run: node tests/test_lesson10_ui.js
