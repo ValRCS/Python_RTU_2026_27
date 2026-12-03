@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Mazais princis",
+    "author": "A. de Sent-Ekziperī",
+    "year": 1943,
+    "read": true
+  },
+  {
+    "title": "Hobits",
+    "author": "Dž. R. R. Tolkīns",
+    "year": 1937,
+    "read": false
+  },
+  {
+    "title": "Mērnieku laiki",
+    "author": "Kaudzītes",
+    "year": 1879,
+    "read": true
+  }
+]
