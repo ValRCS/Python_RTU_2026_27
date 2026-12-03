@@ -1,29 +1,40 @@
 # 9. nodarbība — REST API un datu apstrāde
 
-**Statuss:** plāns; pilnais konspekts un programmēšanas piemēri tiks papildināti pirms nodarbības. Šis fails **nenozīmē**, ka visi minētie uzdevumi jau ir sagatavoti.
+[Interaktīvā lapa](https://valrcs.github.io/Python_RTU_2026_27/lessons/09-rest-apis/) · [Uzdevumi](../../exercises/09_rest_apis/README.md) · [Dzīvā programmēšana](live_coding/README.md).
 
-## Sasniedzamais rezultāts
+## Sasniedzamie rezultāti
+- Izskaidrot REST resursus, HTTP metodes, URL parametrus un statusus.
+- Veikt GET ar requests, timeout, raise_for_status un response.json().
+- Izpētīt ligzdotus datus, filtrēt, apkopot, saglabāt JSON/CSV.
+- Atšķirt tīkla, HTTP, JSON un struktūras kļūdas; skaidrot API autentifikāciju un atslēgu drošību.
 
-Veikt GET pieprasījumu, novērtēt HTTP statusu, parsēt JSON un pārveidot atbildi Python struktūrās.
+## Palaide
+No repozitorija saknes aktivizētā .venv: `python -m pip install -r lessons/09_rest_apis/requirements.txt`.
+Piemērs: `python lessons/09_rest_apis/01_first_request.py`. Visi skripti pēc noklusējuma strādā ar kursa fiktīvajiem datiem vai simulāciju; norādītajos skriptos --live veic tīkla pieprasījumu. --plot prasa requirements-bonus.txt.
+Testi: `python -m unittest discover -s lessons/09_rest_apis -p "test_*.py" -v`.
 
-## Temati
+## Skripti
+- [api_tools.py](api_tools.py)
+- [01_first_request.py](01_first_request.py)
+- [02_query_parameters.py](02_query_parameters.py)
+- [03_nested_api_data.py](03_nested_api_data.py)
+- [04_recipe_filtering.py](04_recipe_filtering.py)
+- [05_recipe_statistics.py](05_recipe_statistics.py)
+- [06_error_handling.py](06_error_handling.py)
+- [07_export_data.py](07_export_data.py)
+- [08_post_request.py](08_post_request.py)
+- [09_weather_api.py](09_weather_api.py)
+- [10_authentication_bonus.py](10_authentication_bonus.py)
+- [test_api_processing.py](test_api_processing.py)
+- [api_tools.py](api_tools.py) — kopīgās funkcijas.
+- [test_api_processing.py](test_api_processing.py) — testi bez tīkla.
 
-- requests
-- status_code
-- response.json()
-- kļūdu apstrāde
-- JSON
+## Notebook
+- [01_api_basics.ipynb](01_api_basics.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/01_api_basics.ipynb)
+- [02_recipe_analysis.ipynb](02_recipe_analysis.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/02_recipe_analysis.ipynb)
+- [03_weather_analysis.ipynb](03_weather_analysis.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/03_weather_analysis.ipynb)
+Run All izmanto iekļautus fiktīvus datus. Tīkla un diagrammu šūnas ir izvēles.
 
-## Ierosinātais praktiskais darbs
-
-Nolasīt publisku API (ar alternatīvu saglabāta JSON faila veidā), iegūt trīs laukus un apkopot rezultātu.
-
-## Pārbaudi, vai saprasts
-
-Spēj saviem vārdiem izskaidrot vienu jaunu jēdzienu, pārveidot pasniedzēja piemēru un parādīt, kā pārbaudīji rezultātu.
-
-## Iepriekšējo gadu materiāli
-
-Atbilstošie resursi: **topic_14_json_apis** [2024/25 arhīvā](https://github.com/ValRCS/Python_RTU_2024_25). Arhīvs ir **papildavots**, nevis šī kursa obligātais uzdevumu saraksts.
-
-[Atpakaļ uz kursa sākumu](../../README.md) · [Mācību uzdevumi](../../exercises/README.md)
+## Avoti
+[JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/) · [DummyJSON](https://dummyjson.com/docs/recipes) · [Open-Meteo](https://open-meteo.com/en/docs) · [Requests](https://requests.readthedocs.io/) · [OpenRouter](https://openrouter.ai/docs) · [2024/25 arhīvs](https://github.com/ValRCS/Python_RTU_2024_25/tree/main/topic_14_json_apis).
+Neprasi studentiem kontu vai API atslēgu. AI piemērs ir bonuss ar apzinātu --live, maināmu modeli un iespējamu maksu. Dati lokāli ir mākslīgi, nevis ārējā servisa momentuzņēmums.

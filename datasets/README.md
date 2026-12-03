@@ -29,3 +29,10 @@
 
 - [book_catalog_incomplete.html](book_catalog_incomplete.html): 6 preces, 2 derīgas, 4 izlaistas.
 - [riga_events.html](riga_events.html): 5 fiktīvi pasākumi, 2 bezmaksas, kopā 37.50 EUR. Atšķirīga HTML struktūra patstāvīgam darbam.
+
+## 9. nodarbība — API
+
+- [Uzdevumi](api_todos_sample.json): 5 fiktīvi ieraksti, 2 pabeigti lietotājam 1.
+- [Receptes](api_recipes_sample.json): 6 fiktīvas receptes, 3 ar potato, salt 4.
+- [Laikapstākļi](api_weather_sample.json): 4 fiktīvi mērījumi, nevis prognoze.
+Identiskas kopijas docs/datasets/; avotiem līdzīgas shēmas, nav reāli API momentuzņēmumi.

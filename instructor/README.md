@@ -36,7 +36,7 @@
 
 1. Pārbaudīt 6.–7. nodarbības piemērus un uzdevumus pirms nodarbības; materiāli ir sagatavoti.
 2. HTML lokālie un publicētie paraugi sagatavoti 8. nodarbībai; pirms lekcijas pārbaudīt GitHub Pages pieejamību.
-3. Sagatavot mazu, atkārtojamu JSON/API notebook, pārbaudīt ārējās API pieejamību un nodrošināt lokālu JSON rezerves piemēru.
+3. 9. nodarbības notebook un lokālie API paraugi sagatavoti; pirms lekcijas pārbaudīt ārējo API pieejamību.
 4. Paplašināt SQLite uzdevumu ar parametrizētu SQL, vienkāršiem datu integritātes principiem un kļūdām.
 5. Pārbaudīt Flask demonstrāciju tikai lokālā adresē; nepalaist publiski pieejamu izstrādes serveri.
 6. Paplašināt `unittest` piemērus vēlākās nodarbībās ar failu un JSON apstrādes testiem (5. nodarbībā ir sākuma piemērs).
@@ -47,3 +47,5 @@
 - [6. nodarbības plāns (2026-12-01)](2026-12-01_lesson06_instructor_plan.md)
 - [7. nodarbības plāns (2026-12-03)](2026-12-03_lesson07_instructor_plan.md) · [Dzīvā programmēšana](../lessons/07_notebooks_json/live_coding/README.md)
 - [8. nodarbības plāns (2026-12-08)](2026-12-08_lesson08_instructor_plan.md) · [Dzīvā programmēšana](../lessons/08_html_scraping/live_coding/README.md)
+
+- [9. nodarbības plāns (2026-12-10)](2026-12-10_lesson09_instructor_plan.md) · [Dzīvā programmēšana](../lessons/09_rest_apis/live_coding/README.md)

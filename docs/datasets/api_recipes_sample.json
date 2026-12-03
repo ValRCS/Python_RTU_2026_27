@@ -1,0 +1,71 @@
+{
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Potato pancakes",
+      "ingredients": [
+        "Potato",
+        "Egg",
+        "Salt"
+      ],
+      "cookTimeMinutes": 20,
+      "rating": 4.7
+    },
+    {
+      "id": 2,
+      "name": "Tomato soup",
+      "ingredients": [
+        "Tomato",
+        "Onion",
+        "Salt"
+      ],
+      "cookTimeMinutes": 25,
+      "rating": 4.5
+    },
+    {
+      "id": 3,
+      "name": "Roasted potatoes",
+      "ingredients": [
+        "Potato",
+        "Oil",
+        "Salt"
+      ],
+      "cookTimeMinutes": 35,
+      "rating": 4.8
+    },
+    {
+      "id": 4,
+      "name": "Omelette",
+      "ingredients": [
+        "Egg",
+        "Salt"
+      ],
+      "cookTimeMinutes": 10,
+      "rating": 4.2
+    },
+    {
+      "id": 5,
+      "name": "Potato salad",
+      "ingredients": [
+        "Potato",
+        "Onion",
+        "Oil"
+      ],
+      "cookTimeMinutes": 15,
+      "rating": 4.6
+    },
+    {
+      "id": 6,
+      "name": "Rice bowl",
+      "ingredients": [
+        "Rice",
+        "Oil"
+      ],
+      "cookTimeMinutes": 20,
+      "rating": 4.4
+    }
+  ],
+  "total": 6,
+  "skip": 0,
+  "limit": 6
+}
