@@ -3,7 +3,8 @@
     "date": "2026-11-01",
     "category": "food",
     "description": "maize",
-    "amount_eur": 2.15
+    "amount_eur": 2.15,
+    "is_essential": true
   },
   {
     "date": "2026-11-01",
@@ -45,13 +46,15 @@
     "date": "2026-11-07",
     "category": "food",
     "description": "kafija",
-    "amount_eur": 4.1
+    "amount_eur": 4.1,
+    "is_essential": true
   },
   {
     "date": "2026-11-08",
     "category": "books",
     "description": "bloknots",
-    "amount_eur": 3.6
+    "amount_eur": 3.6,
+    "is_essential": false
   },
   {
     "date": "2026-11-09",
