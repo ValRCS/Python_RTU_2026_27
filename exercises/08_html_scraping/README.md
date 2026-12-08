@@ -23,3 +23,7 @@ Pievieno kategorijas un saites, grupē cenas, izveido lietotāja cenu filtru, an
 ## C līmenis — jauns datu avots
 
 [Rīgas pasākumi](../../datasets/riga_events.html) · [starter](events_starter.py) · [risinājums pēc mēģinājuma](events_solution.py). Atrodi selektorus patstāvīgi. Iegūsti nosaukumu, vietu, datumu (datetime atribūts), cenu; atlasi bezmaksas pasākumus, aprēķini statistiku un eksportē. Sagaidāmi 5 ieraksti, 2 bezmaksas, 37.50 EUR kopā, 7.50 EUR vidēji.
+
+## Colab / Jupyter alternatīva
+
+[04_lesson08_independent_practice.ipynb](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) — tie paši A līmeņa uzdevumi, TODO un pārbaudes; B/C līmenim iekļauti papildu HTML dati. Nav jāklonē repozitorijs. Izpildi uzdevuma šūnu pirms pārbaudes; sākotnējās TODO šūnas nav gatavi risinājumi.

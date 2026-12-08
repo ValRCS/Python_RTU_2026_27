@@ -62,3 +62,10 @@ Visi [paplašinātie live coding faili](../lessons/08_html_scraping/live_coding/
 - 20:20–21:05: A līmenis kā iepriekš. B — kategorijas, cenu filtrs, dzīvokļi, matplotlib. C — jauna Rīgas pasākumu lapa: 5 ieraksti, 2 bezmaksas, 37.50 EUR. Lēnākiem 1–2 un viens eksports ar palīdzību. Ātrākiem pārbaudi, vai viņi var izskaidrot pašu atrastos selektorus.
 
 Pēc nodarbības: salīdzini response.text/BeautifulSoup ar nākamās nodarbības response.json()/list/dict. Nepieprasi no studentiem Selenium, Playwright vai pandas instalāciju pamatuzdevumam.
+
+## V3 — notebook vadīta nodarbība
+
+- [14_web_scraping_live.ipynb](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb) — galvenais pasniedzēja notebook. Izmanto VS Code vai Colab, maini selektorus un apskati starprezultātu tipus. Tīkla karodziņi pēc noklusējuma izslēgti; ieslēdz demonstrācijas brīdī. 01/02 paliek pabeigti uzziņu piemēri.
+- 20:20–21:05: [04_lesson08_independent_practice.ipynb](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) vai esošie .py uzdevumi; pārbaudes pēc TODO izpildes. Neprasi abas vides.
+- 21:15–21:30 (vai agrāk, ja pietiek laika): [Books to Scrape](https://books.toscrape.com/) — Inspect vienu grāmatu, salīdzini selektorus, veic vienu GET un iegūsti pirmās lapas ierakstus (parasti 20); cenas GBP, nevis EUR. [Skripts](../lessons/08_html_scraping/10_books_to_scrape.py) ar `--offline` fiktīvajam variantam (3 ieraksti, 75 GBP kopā). Ja vietne nepieejama vai 403/429, neveic atkārtotus mēģinājumus. Atlikušajā laikā pāreja uz API; pandas tikai pēc vajadzības.
+- Pirms nodarbības lokāli pārbaudi notebook no tīra kodola, Colab worksheet un ārējo GET. TODO pārbaudes ir paredzētas pēc studenta darba, nevis automātiskam Run All.

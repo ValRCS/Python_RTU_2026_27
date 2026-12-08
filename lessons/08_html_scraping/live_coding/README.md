@@ -28,3 +28,7 @@ Sākotnējie 01/02 paliek pieejami; zemāk īsi, secīgi, izpildāmi soļi. Izv�
 | [13_pandas_bonus.py](13_pandas_bonus.py) | Pandas pēc izvēles |
 
 Palaide no saknes: `python lessons/08_html_scraping/live_coding/03_html_as_text.py`. Tīkla piemērs 04 lieto vienu pieprasījumu; 13 vajag bonus pakotnes. Pārējie darbojas bez tīkla pēc instalēšanas.
+
+## V3 — notebook
+
+[14_web_scraping_live.ipynb](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb). Izvēlies kodolu, palaid secīgi; maini `use_network` tikai HTTP demonstrācijām. Iekļautie dati, netīrais katalogs, eksports un ārējā kataloga fiktīvais rezerves variants strādā bez tīkla pēc pakotņu instalēšanas. Ārējais piemērs: [10_books_to_scrape.py](../10_books_to_scrape.py).

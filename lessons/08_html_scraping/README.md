@@ -44,3 +44,10 @@ Izmanto mācību katalogu un fiktīvos dzīvokļus. Pirms ārējas vietnes autom
 - [Nepilnīgs katalogs](../../datasets/book_catalog_incomplete.html) un [Rīgas pasākumu mini-projekts](../../exercises/08_html_scraping/README.md#c-līmenis--jauns-datu-avots).
 - Pamata uzdevumos vienkāršota shēma name/price; pilnā extract_products funkcija atgriež arī category/url. CSV galvenēm jāatbilst izvēlētajai shēmai.
 - Interaktīvā lapa papildināta ar DOM koku, metožu tabulu, selektoru vizualizāciju, kļūdainu datu sasaistes simulāciju un papildu atsaucēm.
+
+## V3 — notebook un ārējais katalogs
+
+- [Pasniedzēja dzīvās programmēšanas notebook](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/live_coding/14_web_scraping_live.ipynb) — galvenā secīgā demonstrācija, tīkls pēc noklusējuma izslēgts.
+- [Patstāvīgais darbs (45 min)](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/08_html_scraping/04_lesson08_independent_practice.ipynb) — 8.1–8.4 ar TODO un pārbaudēm; bonusā B/C līmenis.
+- [10_books_to_scrape.py](10_books_to_scrape.py) — viena ārēja mācību kataloga lapa; `python lessons/08_html_scraping/10_books_to_scrape.py --offline` izmanto skaidri marķētus fiktīvus datus. Bez parametra veic vienu GET. Tīkla kļūdas gadījumā izmanto rezerves datus, neveic atkārtotus mēģinājumus.
+- 01/02 notebook papildināti ar mērķiem, lasāmu HTML un tipiem; 02 arī ar failu lejupielādi un izvēles Matplotlib. 03 Pandas paliek bonusā.
