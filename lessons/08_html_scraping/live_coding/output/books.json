@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Python pamati",
+    "price": 25.9,
+    "category": "Programmēšana"
+  },
+  {
+    "name": "Datu analīze",
+    "price": 32.5,
+    "category": "Programmēšana"
+  },
+  {
+    "name": "Latvijas vēsture",
+    "price": 18.0,
+    "category": "Vēsture"
+  },
+  {
+    "name": "Rīgas arhitektūra",
+    "price": 28.9,
+    "category": "Arhitektūra"
+  },
+  {
+    "name": "Algoritmu pamati",
+    "price": 39.5,
+    "category": "Programmēšana"
+  },
+  {
+    "name": "Ceļojumi pa Latviju",
+    "price": 15.9,
+    "category": "Ceļošana"
+  }
+]
