@@ -231,3 +231,5 @@ __marimo__/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+lessons/01_getting_started/hello copy.py
+lessons/01_getting_started/mansfails.py
