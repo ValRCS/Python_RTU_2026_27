@@ -1,5 +1,13 @@
 # Dzīvās programmēšanas secība
 
+## Galvenais notebook ceļš
+1. [JSON API un Pandas](../04_json_api_and_pandas.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/04_json_api_and_pandas.ipynb) — no HTTP līdz Excel/CSV, izpilde secīgi.
+2. [Latvijas laikapstākļi](../05_real_world_weather_analysis.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/05_real_world_weather_analysis.ipynb) — paralēlie JSON saraksti, laika rindas un pilsētu salīdzināšana.
+3. [Patstāvīgais darbs](../06_lesson09_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/06_lesson09_independent_practice.ipynb) — uzdevumi ar pašpārbaudi.
+
+Instalē `python -m pip install -r lessons/09_rest_apis/requirements-analysis.txt`. Vispirms pārbaudi LIVE=False, pēc tam vienu reālu GET; neuzdod visai grupai reizē veikt atkārtotus pieprasījumus. Pārlūkā parādi raw JSON. Mācību dati nav faktiskas API atbildes. 
+
+## Alternatīva: īsie Python skripti
 No repozitorija saknes: python -m pip install -r lessons/09_rest_apis/requirements.txt.
 Palaid katru skriptu ar python lessons/09_rest_apis/<fails>.py. Pēc noklusējuma bez tīkla.
 

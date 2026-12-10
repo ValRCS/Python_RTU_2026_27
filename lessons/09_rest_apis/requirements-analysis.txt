@@ -1,0 +1,5 @@
+-r requirements.txt
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+# Excel (izvēles): python -m pip install openpyxl
+# Lokāli notebook kodolam: python -m pip install ipykernel

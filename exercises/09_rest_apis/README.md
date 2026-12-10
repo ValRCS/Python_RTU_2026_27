@@ -1,4 +1,4 @@
-# 9. nodarbība — patstāvīgais darbs (20:20–21:05)
+# 9. nodarbība — patstāvīgais darbs (20:30–21:15)
 
 [Sākuma kods](starter.py) · [Risinājumi](solutions.py) · [Papildu uzdevumi](bonus.md).
 
@@ -19,3 +19,6 @@ Mājieni: piekļuve ar [0], vārdnīcas atslēga, for + if, any, json.dump. Tīk
 ## B un C
 
 [Paplašinājumi](bonus.md). Lēnākajiem: 1–2 un viens eksports ar palīdzību. Ātrākajiem: validācija un funkciju testi.
+
+## Pandas alternatīva
+[Patstāvīgais notebook](https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/06_lesson09_independent_practice.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/09_rest_apis/06_lesson09_independent_practice.ipynb). A1–A4 analogi: struktūra → tabula → filtrs → CSV, 7+10+13+15 min. Iekļauti 18 sintētiski ieraksti; pēc savas atbildes pārbaudi atsevišķās šūnas. B: grupēšana un grafiks; C: explode; D: cita API un json_normalize. [Papildu risinājums](pandas_solution.py) darbojas ar esošo sešu recepšu failu un salīdzina ar Python rezultātiem; tas nav 18 ierakstu notebook risinājums.
