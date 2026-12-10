@@ -7,3 +7,4 @@ atlikušie_gadi = 100 - vecums
 print(f"{vards}, pēc {atlikušie_gadi} gadiem tev būs 100 gadi.")
 
 # Papildu uzdevums: padomā, ko programma darīs, ja vecums > 100.
+print("Github izmaina")
