@@ -1,6 +1,7 @@
 # 1. nodarbība: saglabā šo failu un palaid to ar Python.
 print("Sveiki, Python!")
 print("Pasmaidīsim! 😀")
+print("Mans")
 
 # Python var veikt arī aprēķinus.
 print("2 + 2 =", 2 + 2)
