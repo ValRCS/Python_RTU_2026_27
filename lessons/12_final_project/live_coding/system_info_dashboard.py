@@ -12,6 +12,10 @@ Failu nolasa, to atverot. Lai redzētu jaunus mērījumus, atver to vēlreiz.
 
 Loga augšā ir izvēlne "Fails": atvērt CSV, saglabāt PNG vai PDF, iziet.
 
+Zem izvēlnes ir monitora josla: poga "Sākt monitoru" mēra datora stāvokli ik
+pēc slīdnī izvēlētā sekunžu skaita. Ieķeksējot "Saglabāt CSV failā", mērījumus
+ieraksta jaunā failā vai pievieno esošam.
+
 Logā redzams:
     1. galvene - datora nosaukums, mērījumu skaits un periods;
     2. trīs kartītes - RAM, disks un darbības laiks (pēdējais mērījums);
@@ -33,7 +37,10 @@ import sys
 # tkinter - Python standarta bibliotēka logiem un grafikai; saīsinām par tk
 import tkinter as tk
 
-# datetime - pašreizējais laiks, ko pievienojam saglabātā faila nosaukumam
+# deque - saraksts ar maksimālo garumu: pilnā sarakstā vecākais elements pazūd
+from collections import deque
+
+# datetime - pašreizējais laiks mērījumiem un saglabāto failu nosaukumiem
 from datetime import datetime
 
 # Path - ērts veids, kā strādāt ar failu ceļiem
@@ -42,9 +49,12 @@ from pathlib import Path
 # filedialog - faila izvēles logs; messagebox - nelieli uznirstoši ziņojumu logi
 from tkinter import filedialog, messagebox
 
-# Faila nosaukumu ņemam no system_info.py, lai tas būtu definēts tikai vienā vietā.
-# Abiem skriptiem jāatrodas vienā mapē.
-from system_info import CSV_FAILS
+# Faila nosaukumu, mērīšanu un saglabāšanu ņemam no system_info.py, lai tie būtu
+# definēti tikai vienā vietā. Abiem skriptiem jāatrodas vienā mapē.
+from system_info import CSV_FAILS, saglabat_csv, savakt_datus
+
+# Cik pēdējos monitora mērījumus paturēt atmiņā un rādīt grafikā
+MAKS_MERIJUMI = 600
 
 # CSV kolonnu nosaukumi, kurus izmantojam kartītēs un grafikā
 LAIKS = "Laiks: Datums un laiks"
@@ -166,8 +176,11 @@ def ass_robezas(vertibas, min_diapazons=2.0):
     return apaksa, apaksa + 2 * puse
 
 
-def izveidot_kartiti(vecaks, kolonna, virsraksts, vertiba, paskaidrojums, dala=None):
-    """Izveido vienu kartīti; dala (0..1) pievieno aizpildījuma joslu."""
+def izveidot_kartiti(vecaks, kolonna, ar_joslu=False):
+    """Izveido tukšu kartīti un atgriež funkciju, kas tajā ieraksta datus.
+
+    ar_joslu=True pievieno aizpildījuma joslu.
+    """
     # Frame ir taisnstūra konteiners, kurā ievieto citus elementus
     kartite = tk.Frame(vecaks, bg=KARTITE, padx=14, pady=10)
     # grid() izvieto elementus tabulā pēc rindas (row) un kolonnas (column);
@@ -176,14 +189,38 @@ def izveidot_kartiti(vecaks, kolonna, virsraksts, vertiba, paskaidrojums, dala=N
 
     # Label ir teksta elements; anchor="w" līdzina pa kreisi.
     # pack() liek elementus citu zem cita; fill="x" izstiepj visā platumā
-    tk.Label(
-        kartite, text=virsraksts, font=FONTS_TREKNS, bg=KARTITE, fg=PELEKS, anchor="w"
-    ).pack(fill="x")
-    tk.Label(
-        kartite, text=vertiba, font=FONTS_LIELS, bg=KARTITE, fg=TEKSTS, anchor="w"
-    ).pack(fill="x")
+    virsraksta_teksts = tk.Label(
+        kartite, font=FONTS_TREKNS, bg=KARTITE, fg=PELEKS, anchor="w"
+    )
+    virsraksta_teksts.pack(fill="x")
+    vertibas_teksts = tk.Label(
+        kartite, font=FONTS_LIELS, bg=KARTITE, fg=TEKSTS, anchor="w"
+    )
+    vertibas_teksts.pack(fill="x")
 
-    if dala is not None:
+    if ar_joslu:
+        josla = tk.Canvas(
+            kartite, width=100, height=10, bg=LINIJA, highlightthickness=0
+        )
+        josla.pack(fill="x", pady=4)
+        aizpildijums = tk.Frame(josla)
+
+    paskaidrojuma_teksts = tk.Label(
+        kartite, font=FONTS, bg=KARTITE, fg=PELEKS, anchor="w"
+    )
+    paskaidrojuma_teksts.pack(fill="x")
+
+    def atjaunot(virsraksts, vertiba, paskaidrojums, dala=None):
+        """Ieraksta kartītē jaunus datus; dala (0..1) ir joslas aizpildījums."""
+        virsraksta_teksts.configure(text=virsraksts)
+        vertibas_teksts.configure(text=vertiba)
+        paskaidrojuma_teksts.configure(text=paskaidrojums)
+        if not ar_joslu:
+            return
+        if dala is None:
+            # place_forget() paslēpj elementu
+            aizpildijums.place_forget()
+            return
         # Krāsa brīdina, ja resurss ir gandrīz pilns
         if dala < 0.7:
             krasa = ZALS
@@ -191,30 +228,25 @@ def izveidot_kartiti(vecaks, kolonna, virsraksts, vertiba, paskaidrojums, dala=N
             krasa = ORANZS
         else:
             krasa = SARKANS
-        josla = tk.Canvas(
-            kartite, width=100, height=10, bg=LINIJA, highlightthickness=0
-        )
-        josla.pack(fill="x", pady=4)
+        aizpildijums.configure(bg=krasa)
         # place() ar relwidth aizņem norādīto daļu no joslas platuma,
         # arī tad, ja loga izmēru maina
-        tk.Frame(josla, bg=krasa).place(relwidth=dala, relheight=1)
+        aizpildijums.place(relwidth=dala, relheight=1)
 
-    tk.Label(
-        kartite, text=paskaidrojums, font=FONTS, bg=KARTITE, fg=PELEKS, anchor="w"
-    ).pack(fill="x")
+    return atjaunot
 
 
-def resursa_kartite(vecaks, kolonna, nosaukums, aiznemts_teksts, kopa_teksts):
-    """Kartīte resursam, kam ir aizņemtais un kopējais apjoms (RAM, disks)."""
+def atjaunot_resursu(atjaunot, nosaukums, aiznemts_teksts, kopa_teksts):
+    """Aizpilda kartīti resursam ar aizņemto un kopējo apjomu (RAM, disks)."""
     aiznemts = skaitlis(aiznemts_teksts)
     kopa = skaitlis(kopa_teksts)
     # "not kopa" ir patiess gan None, gan 0 gadījumā (ar 0 dalīt nedrīkst)
     if aiznemts is None or not kopa:
-        izveidot_kartiti(vecaks, kolonna, nosaukums, "—", "neizdevās noteikt")
+        atjaunot(nosaukums, "—", "neizdevās noteikt")
         return
     dala = aiznemts / kopa
     paskaidrojums = f"aizņemti {aiznemts:.1f} no {kopa:.1f} GiB"
-    izveidot_kartiti(vecaks, kolonna, nosaukums, f"{dala:.0%}", paskaidrojums, dala)
+    atjaunot(nosaukums, f"{dala:.0%}", paskaidrojums, dala)
 
 
 def zimet_grafiku(audekls, rindas):
@@ -291,34 +323,47 @@ def zimet_grafiku(audekls, rindas):
         )
 
 
-def izveidot_tabulu(vecaks, rinda):
-    """Parāda nemainīgo informāciju no pēdējā mērījuma divās kolonnās."""
+def izveidot_tabulu(vecaks):
+    """Izveido tabulu divās kolonnās.
+
+    Atgriež pāri: (tabula, funkcija, kas tajā ieraksta viena mērījuma datus).
+    """
     tabula = tk.Frame(vecaks, bg=KARTITE, padx=14, pady=10)
     # 1. un 3. kolonnā ir vērtības - tām atdodam brīvo platumu
     tabula.columnconfigure(1, weight=1)
     tabula.columnconfigure(3, weight=1)
 
     def suna(teksts, rindas_nr, kolonna, krasa, platums=1):
-        """Ieliek tekstu vienā tabulas šūnā."""
-        tk.Label(
+        """Ieliek tekstu vienā tabulas šūnā un atgriež šo Label."""
+        elements = tk.Label(
             tabula, text=teksts, font=FONTS, bg=KARTITE, fg=krasa, anchor="w"
-        ).grid(
+        )
+        elements.grid(
             row=rindas_nr, column=kolonna, columnspan=platums, sticky="w", padx=(0, 16)
         )
+        return elements
+
+    vertibu_sunas = []  # pāri (Label, CSV kolonnas nosaukums)
 
     # enumerate() dod gan kārtas numuru, gan pašu elementu
     for pirma_kolonna, saraksts in ((0, TABULA_KREISA), (2, TABULA_LABA)):
         for numurs, (nosaukums, kolonna) in enumerate(saraksts):
             suna(nosaukums, numurs, pirma_kolonna, PELEKS)
-            # "or" aizstāj tukšu vērtību ar domuzīmi
-            suna(rinda[kolonna] or "—", numurs, pirma_kolonna + 1, TEKSTS)
+            elements = suna("", numurs, pirma_kolonna + 1, TEKSTS)
+            vertibu_sunas.append((elements, kolonna))
 
     sakums = max(len(TABULA_KREISA), len(TABULA_LABA))
     for numurs, (nosaukums, kolonna) in enumerate(TABULA_PLATA, start=sakums):
         suna(nosaukums, numurs, 0, PELEKS)
-        suna(rinda[kolonna] or "—", numurs, 1, TEKSTS, platums=3)
+        elements = suna("", numurs, 1, TEKSTS, platums=3)
+        vertibu_sunas.append((elements, kolonna))
 
-    return tabula
+    def atjaunot(rinda):
+        for elements, kolonna in vertibu_sunas:
+            # "or" aizstāj tukšu vērtību ar domuzīmi
+            elements.configure(text=rinda[kolonna] or "—")
+
+    return tabula, atjaunot
 
 
 def saglabat_attelu(logs, paplasinajums):
@@ -391,8 +436,14 @@ def noapalota_poga(vecaks, teksts, komanda):
             poga.create_oval(x, y, x + d, y + d, **izskats)
     poga.create_rectangle(radiuss, 0, platums - radiuss, augstums, **izskats)
     poga.create_rectangle(0, radiuss, platums, augstums - radiuss, **izskats)
+    # Birka "teksts" ļauj vēlāk nomainīt pogas uzrakstu
     poga.create_text(
-        platums / 2, augstums / 2, text=teksts, font=FONTS, fill=KARTITE
+        platums / 2,
+        augstums / 2,
+        text=teksts,
+        font=FONTS,
+        fill=KARTITE,
+        tags="teksts",
     )
 
     def krasot(krasa):
@@ -422,16 +473,19 @@ def noapalota_poga(vecaks, teksts, komanda):
     return poga
 
 
-def paradit_datus(logs, saturs, rindas):
-    """Ieliek konteinerā "saturs" galveni, kartītes, grafiku un tabulu."""
-    pedeja = rindas[-1]  # indekss -1 ir saraksta pēdējais elements
+def paradit_datus(logs, saturs):
+    """Ieliek konteinerā "saturs" galveni, kartītes, grafiku un tabulu.
+
+    Atgriež funkciju, kas tos aizpilda ar mērījumu rindām. To var izsaukt
+    atkārtoti: elementus neveido no jauna, tāpēc logs nemirgo.
+    """
+    rindas = []
 
     # ----- Galvene -----
     galvene = tk.Frame(saturs, bg=FONS)
     galvene.pack(fill="x", padx=5, pady=(0, 8))
-    tk.Label(
-        galvene, text=pedeja[DATORS], font=FONTS_LIELS, bg=FONS, fg=TEKSTS
-    ).pack(side="left")
+    datora_teksts = tk.Label(galvene, font=FONTS_LIELS, bg=FONS, fg=TEKSTS)
+    datora_teksts.pack(side="left")
     # lambda vajadzīga, lai saglabat_attelu neizpildītos uzreiz, bet tikai pēc
     # klikšķa. side="right" liek elementus no labās puses, tāpēc PDF pogu
     # pievienojam pirmo - tā atradīsies vistālāk pa labi
@@ -441,13 +495,10 @@ def paradit_datus(logs, saturs, rindas):
     noapalota_poga(
         galvene, "Saglabāt PNG", lambda: saglabat_attelu(logs, "png")
     ).pack(side="right", padx=(12, 0))
-    apraksts = (
-        f"Pēdējais mērījums: {pedeja[LAIKS]}\n"
-        f"Mērījumi: {len(rindas)}, sākot no {rindas[0][LAIKS]}"
+    apraksta_teksts = tk.Label(
+        galvene, font=FONTS, bg=FONS, fg=PELEKS, justify="right"
     )
-    tk.Label(
-        galvene, text=apraksts, font=FONTS, bg=FONS, fg=PELEKS, justify="right"
-    ).pack(side="right")
+    apraksta_teksts.pack(side="right")
 
     # ----- Kartītes -----
     kartites = tk.Frame(saturs, bg=FONS)
@@ -455,22 +506,15 @@ def paradit_datus(logs, saturs, rindas):
     # Trīs vienāda platuma kolonnas
     for kolonna in range(3):
         kartites.columnconfigure(kolonna, weight=1, uniform="kartites")
-    resursa_kartite(kartites, 0, "RAM", pedeja[RAM_AIZNEMTS], pedeja[RAM_KOPA])
-    resursa_kartite(
-        kartites,
-        1,
-        f"Disks {pedeja[DISKS_SAKNE]}",
-        pedeja[DISKS_AIZNEMTS],
-        pedeja[DISKS_KOPA],
-    )
-    izveidot_kartiti(
-        kartites, 2, "Dators darbojas", pedeja[DARBOJAS], "kopš ieslēgšanas"
-    )
+    ram_kartite = izveidot_kartiti(kartites, 0, ar_joslu=True)
+    diska_kartite = izveidot_kartiti(kartites, 1, ar_joslu=True)
+    laika_kartite = izveidot_kartiti(kartites, 2)
 
     # ----- Tabula -----
     # Tabulu pievienojam pirms grafika ar side="bottom", lai, samazinot logu,
     # saruktu grafiks, nevis pazustu tabula
-    izveidot_tabulu(saturs, pedeja).pack(side="bottom", fill="x", padx=5)
+    tabula, atjaunot_tabulu = izveidot_tabulu(saturs)
+    tabula.pack(side="bottom", fill="x", padx=5)
 
     # ----- Grafiks -----
     audekls = tk.Canvas(saturs, bg=KARTITE, height=200, highlightthickness=0)
@@ -479,6 +523,180 @@ def paradit_datus(logs, saturs, rindas):
     # bind() piesaista funkciju notikumam: <Configure> notiek, kad audekls
     # parādās vai maina izmēru. lambda ir īsa funkcija bez nosaukuma
     audekls.bind("<Configure>", lambda notikums: zimet_grafiku(audekls, rindas))
+
+    def atjaunot(jaunas_rindas):
+        # [:] nomaina saraksta saturu, tāpēc <Configure> redz jaunās rindas
+        rindas[:] = jaunas_rindas
+        pedeja = rindas[-1]  # indekss -1 ir saraksta pēdējais elements
+
+        datora_teksts.configure(text=pedeja[DATORS])
+        apraksta_teksts.configure(
+            text=f"Pēdējais mērījums: {pedeja[LAIKS]}\n"
+            f"Mērījumi: {len(rindas)}, sākot no {rindas[0][LAIKS]}"
+        )
+        atjaunot_resursu(ram_kartite, "RAM", pedeja[RAM_AIZNEMTS], pedeja[RAM_KOPA])
+        atjaunot_resursu(
+            diska_kartite,
+            f"Disks {pedeja[DISKS_SAKNE]}",
+            pedeja[DISKS_AIZNEMTS],
+            pedeja[DISKS_KOPA],
+        )
+        laika_kartite("Dators darbojas", pedeja[DARBOJAS], "kopš ieslēgšanas")
+        atjaunot_tabulu(pedeja)
+        zimet_grafiku(audekls, rindas)
+
+    return atjaunot
+
+
+def izveidot_monitoru(logs, paradit_rindas):
+    """Izveido monitora joslu: pogu, intervāla slīdni un saglabāšanas izvēli.
+
+    paradit_rindas - funkcija, kas parāda logā mērījumu rindas.
+    Atgriež funkciju, kas aptur monitoru un aizmirst tā mērījumus.
+    """
+    merijumi = deque(maxlen=MAKS_MERIJUMI)  # rindas, ko rāda logā
+    nesaglabatie = deque(maxlen=MAKS_MERIJUMI)  # mērījumi, kas vēl nav failā
+    nakamais = None  # ieplānotā mērījuma numurs; None - monitors ir apturēts
+    merijumu_fails = None  # kur saglabāt; None - nesaglabāt
+
+    # IntVar un BooleanVar - mainīgie, kas sasaistīti ar loga elementiem
+    intervals = tk.IntVar(logs, value=5)
+    saglabat = tk.BooleanVar(logs, value=False)
+
+    josla = tk.Frame(logs, bg=FONS)
+    josla.pack(fill="x", padx=5, pady=(0, 8))
+
+    def atjaunot_statusu():
+        dalas = []
+        if nakamais is not None:
+            dalas.append(f"Monitorē ik {intervals.get()} s")
+        elif merijumi:
+            dalas.append("Apturēts")
+        if merijumu_fails is not None:
+            dalas.append(f"saglabā: {merijumu_fails.name}")
+        elif nesaglabatie:
+            dalas.append(f"nesaglabāti: {len(nesaglabatie)}")
+        statuss.configure(text="  ·  ".join(dalas))
+
+    def saglabat_nesaglabatos():
+        nonlocal merijumu_fails
+        if merijumu_fails is None:
+            return
+        try:
+            while nesaglabatie:
+                saglabat_csv(nesaglabatie[0], merijumu_fails)
+                # No saraksta izņemam tikai tad, kad ierakstīšana izdevusies
+                nesaglabatie.popleft()
+        except (OSError, ValueError, csv.Error) as kluda:
+            # Piemēram, fails atvērts Excel vai tajā ir citas kolonnas.
+            # Monitors turpina darboties, mērījumi paliek nesaglabāto sarakstā
+            merijumu_fails = None
+            saglabat.set(False)
+            atjaunot_statusu()
+            messagebox.showerror("Neizdevās saglabāt", str(kluda), parent=logs)
+
+    def merit():
+        nonlocal nakamais
+        # after() izsauc funkciju pēc norādītā milisekunžu skaita, neapturot
+        # logu (time.sleep() logu "iesaldētu")
+        nakamais = logs.after(intervals.get() * 1000, merit)
+        dati = savakt_datus(datetime.now().astimezone())
+        # Tāda pati vārdnīca, kādu iegūtu, nolasot šo mērījumu no CSV faila
+        merijumi.append(
+            {f"{sadala}: {nosaukums}": str(v) for sadala, nosaukums, v in dati}
+        )
+        nesaglabatie.append(dati)
+        paradit_rindas(list(merijumi), "monitors")
+        saglabat_nesaglabatos()
+        atjaunot_statusu()
+
+    def apturet():
+        nonlocal nakamais
+        if nakamais is not None:
+            logs.after_cancel(nakamais)
+            nakamais = None
+        poga.itemconfigure("teksts", text="Sākt monitoru")
+        atjaunot_statusu()
+
+    def parslegt_monitoru():
+        if nakamais is not None:
+            apturet()
+            return
+        poga.itemconfigure("teksts", text="Apturēt")
+        merit()
+
+    def mainit_intervalu(vertiba):
+        nonlocal nakamais
+        # Jauno intervālu piemērojam uzreiz, nevis pēc nākamā mērījuma
+        if nakamais is not None:
+            logs.after_cancel(nakamais)
+            nakamais = logs.after(intervals.get() * 1000, merit)
+            atjaunot_statusu()
+
+    def parslegt_saglabasanu():
+        nonlocal merijumu_fails
+        merijumu_fails = None
+        if saglabat.get():
+            # confirmoverwrite=False - nejautā par pārrakstīšanu, jo esošam
+            # failam datus pievieno beigās
+            izvele = filedialog.asksaveasfilename(
+                parent=logs,
+                title="Jauns fails vai esošs, kam pievienot mērījumus",
+                initialdir=Path.cwd(),
+                initialfile=CSV_FAILS,
+                defaultextension=".csv",
+                filetypes=(("CSV faili", "*.csv"), ("Visi faili", "*.*")),
+                confirmoverwrite=False,
+            )
+            if izvele:
+                merijumu_fails = Path(izvele)
+                # Saglabājam arī to, kas izmērīts pirms faila izvēles
+                saglabat_nesaglabatos()
+            else:
+                saglabat.set(False)
+        atjaunot_statusu()
+
+    poga = noapalota_poga(josla, "Sākt monitoru", parslegt_monitoru)
+    poga.pack(side="left")
+    tk.Label(josla, text="Intervāls (s):", font=FONTS, bg=FONS, fg=TEKSTS).pack(
+        side="left", padx=(16, 6)
+    )
+    # Scale ir slīdnis; command izsauc, kad vērtība mainās
+    tk.Scale(
+        josla,
+        from_=1,
+        to=60,
+        orient="horizontal",
+        length=200,
+        variable=intervals,
+        command=mainit_intervalu,
+        font=FONTS_MAZS,
+        bg=FONS,
+        fg=TEKSTS,
+        highlightthickness=0,
+    ).pack(side="left")
+    tk.Checkbutton(
+        josla,
+        text="Saglabāt CSV failā",
+        variable=saglabat,
+        command=parslegt_saglabasanu,
+        font=FONTS,
+        bg=FONS,
+        fg=TEKSTS,
+        activebackground=FONS,
+    ).pack(side="left", padx=(16, 0))
+    statuss = tk.Label(josla, font=FONTS, bg=FONS, fg=PELEKS)
+    statuss.pack(side="right")
+
+    def atiestatit():
+        nonlocal merijumu_fails
+        merijumi.clear()
+        nesaglabatie.clear()
+        merijumu_fails = None
+        saglabat.set(False)
+        apturet()
+
+    return atiestatit
 
 
 def paradit_zinojumu(saturs, virsraksts, teksts):
@@ -522,11 +740,6 @@ def izveidot_logu(cels):
     logs.minsize(850, 620)
     logs.configure(bg=FONS, padx=10, pady=10)
 
-    # Visu loga saturu liekam vienā konteinerā, lai, atverot citu failu,
-    # to varētu izdzēst un izveidot no jauna
-    saturs = tk.Frame(logs, bg=FONS)
-    saturs.pack(fill="both", expand=True)
-
     # ----- Izvēlne -----
     # Menu, ko piesaista logam ar menu=..., ir operētājsistēmas izvēlņu josla
     # zem loga virsraksta. tearoff=False - izvēlni nevar "atraut" no joslas
@@ -535,19 +748,33 @@ def izveidot_logu(cels):
     josla.add_cascade(label="Fails", menu=izvelne)
     logs.configure(menu=josla)
 
+    # Funkcija datu atjaunošanai; None, kamēr datu elementi nav izveidoti
+    atjaunot_skatu = None
+
+    def paradit_rindas(rindas, avots):
+        """Parāda mērījumu rindas; avots - ko rakstīt loga virsrakstā."""
+        nonlocal atjaunot_skatu
+        if atjaunot_skatu is None:
+            # Pirmajā reizē noņemam paskaidrojumu, ja tāds ir parādīts
+            for elements in saturs.winfo_children():
+                elements.destroy()
+            atjaunot_skatu = paradit_datus(logs, saturs)
+            izvelne.entryconfigure("Saglabāt PNG", state="normal")
+            izvelne.entryconfigure("Saglabāt PDF", state="normal")
+        atjaunot_skatu(rindas)
+        logs.title(f"Sistēmas informācija - {avots}")
+
+    atiestatit_monitoru = izveidot_monitoru(logs, paradit_rindas)
+
+    # Datu konteineru pievienojam pēc monitora joslas, lai tas būtu zem tās
+    saturs = tk.Frame(logs, bg=FONS)
+    saturs.pack(fill="both", expand=True)
+
     def ieladet(jauns_cels):
         """Nolasa failu un parāda tā datus. Kļūdas gadījumā logu nemaina."""
-        nonlocal saturs
         rindas = nolasit_datus(jauns_cels)
-
-        saturs.destroy()
-        saturs = tk.Frame(logs, bg=FONS)
-        saturs.pack(fill="both", expand=True)
-        paradit_datus(logs, saturs, rindas)
-
-        logs.title(f"Sistēmas informācija - {jauns_cels.name}")
-        izvelne.entryconfigure("Saglabāt PNG", state="normal")
-        izvelne.entryconfigure("Saglabāt PDF", state="normal")
+        atiestatit_monitoru()
+        paradit_rindas(rindas, jauns_cels.name)
 
     def atvert_csv():
         izvele = filedialog.askopenfilename(
@@ -594,10 +821,9 @@ def izveidot_logu(cels):
             "Nav datu, ko parādīt",
             f"{kludas_teksts(cels, kluda)}\n\n"
             "Ko darīt:\n"
-            "1. Ja CSV fails jau ir, izvēlnē Fails → Atvērt CSV… norādi to.\n"
-            "2. Ja faila vēl nav, izveido to ar komandu\n"
-            "        python system_info.py --csv\n"
-            "    un pēc tam atver ar Fails → Atvērt CSV…",
+            "• Ja CSV fails jau ir, izvēlnē Fails → Atvērt CSV… norādi to.\n"
+            "• Ja faila vēl nav, nospied “Sākt monitoru” un ieķeksē\n"
+            "   “Saglabāt CSV failā”, lai mērījumus saglabātu.",
         )
 
     return logs

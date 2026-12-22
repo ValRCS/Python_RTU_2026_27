@@ -341,15 +341,17 @@ def izdrukat_datus(dati):
         rinda(nosaukums, vertiba)
 
 
-def saglabat_csv(dati):
+def saglabat_csv(dati, cels=None):
     """Pievieno datus kā vienu jaunu rindu CSV failā un atgriež faila ceļu.
+
+    Ja cels nav norādīts, raksta failā CSV_FAILS darba mapē.
 
     Formāts ir transponēts: katra informācijas vienība ir sava kolonna
     ("sadaļa: nosaukums"), un katra skripta palaišana ir viena rinda.
     Ja failā ir citas kolonnas, rodas ValueError un fails netiek mainīts.
     """
     # Ar operatoru / Path objektā pievieno faila nosaukumu mapes ceļam
-    cels = Path.cwd() / CSV_FAILS
+    cels = cels or Path.cwd() / CSV_FAILS
     # Saraksta izveide vienā rindā (list comprehension): no katra korteža
     # paņemam vajadzīgās daļas. _ nozīmē "šī vērtība mums nav vajadzīga".
     kolonnas = [f"{sadala}: {nosaukums}" for sadala, nosaukums, _ in dati]
