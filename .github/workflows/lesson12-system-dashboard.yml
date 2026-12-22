@@ -1,0 +1,27 @@
+name: Lesson 12 system dashboard
+on:
+  push:
+    paths:
+      - 'lessons/12_final_project/system_dashboard/**'
+      - 'lessons/12_final_project/test_system_dashboard.py'
+      - '.github/workflows/lesson12-system-dashboard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    # Mērījumi katrā operētājsistēmā ir atšķirīgi, tāpēc pārbaudām visas trīs
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python-version: ['3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r lessons/12_final_project/system_dashboard/requirements.txt
+      - run: python lessons/12_final_project/system_dashboard/metrics.py
+      - run: python -m unittest discover -s lessons/12_final_project -p test_system_dashboard.py -v

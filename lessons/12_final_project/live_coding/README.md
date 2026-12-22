@@ -17,3 +17,5 @@ Sāc ar tukšu izdevumi.py. Pēc katra soļa paredzi rezultātu un tikai tad pal
 Atver [expense_tools.py](../expense_tools.py). Salīdzini parse_cents ar 06 un summarize ar 04. V1 tos importē. Saglabā vienu aprēķina rezultātu kā kontroli V2 un V3, tad palaid V4. [Komandas un instalācija](../README.md).
 
 Papildu demonstrācijas — [sadalīšana](01_problem_decomposition.py), [funkcija](02_refactoring_live.py), [traceback](03_debugging_live.py), [unittest](04_testing_live.py), [mantošana un polimorfisms](05_oop_bonus.py).
+
+[system_info.py](system_info.py) un [system_info_dashboard.py](system_info_dashboard.py) turpinājums ar Flask: [sistēmas panelis](../system_dashboard/README.md).
