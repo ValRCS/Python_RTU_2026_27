@@ -11,6 +11,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 from system_dashboard import metrics
 from system_dashboard.app import create_app, statistika
@@ -53,6 +54,11 @@ class AprekinuTests(unittest.TestCase):
         self.assertEqual(
             rezultats["by_ram"], [{"name": "a", "count": 2, "cpu": 3.0, "ram": 1000}]
         )
+
+    def test_bez_frekvences(self):
+        """Dažos Mac datoros psutil.cpu_freq nemaz nav."""
+        with mock.patch.object(metrics.psutil, "cpu_freq", side_effect=AttributeError):
+            self.assertIsNone(metrics.procesors()["freq_mhz"])
 
     def test_tikla_saskarnes(self):
         for nosaukums in ("lo", "Loopback Pseudo-Interface 1", "vEthernet (WSL)"):
@@ -182,7 +188,8 @@ class IstaisServerisTests(unittest.TestCase):
         self.assertGreater(dati["disks"][0]["total"], 0)
         self.assertIsNotNone(dati["rates"]["net_down"])
         self.assertGreater(dati["processes"]["self"]["ram"], 0)
-        print("\nMērījums:", json.dumps(dati)[:1500])
+        # Bez garumzīmēm: Windows žurnāla kodējums (cp1252) tās var nepazīt
+        print("\nPanelis pats:", dati["processes"]["self"], "procesi:", dati["processes"]["total"])
 
     def gaidit(self, adrese, serveris):
         """Gaida līdz 60 sekundēm, līdz ir visi mērījumi, arī ātrums."""

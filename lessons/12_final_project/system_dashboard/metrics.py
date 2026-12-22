@@ -110,8 +110,10 @@ def procesors():
     kopa = sum(kodoli) / len(kodoli) if kodoli else None
     try:
         frekvence = psutil.cpu_freq()
-    except (OSError, RuntimeError, NotImplementedError):
-        frekvence = None  # piemēram, virtuālajās mašīnās
+    except (AttributeError, OSError, RuntimeError, NotImplementedError):
+        # Dažos Mac datoros un virtuālajās mašīnās psutil frekvenci nenolasa vai
+        # šādas funkcijas tajā nemaz nav (AttributeError)
+        frekvence = None
     return {
         "percent": kopa,
         "cores": kodoli,
