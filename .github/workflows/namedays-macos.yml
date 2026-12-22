@@ -1,0 +1,43 @@
+name: Name day dashboard macOS build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lessons/12_final_project/live_coding/latvian_name_day_dashboard.py'
+      - '.github/workflows/namedays-macos.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    # PyInstaller neprot kompilēt citai sistēmai, tāpēc Mac lietotni būvējam uz Mac
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest      # Apple silicon (M1 un jaunāki)
+            arch: apple-silicon
+          - runner: macos-26-intel    # vecāki Intel Mac
+            arch: intel
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: lessons/12_final_project/live_coding
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - run: python -m pip install lv-namedays pyinstaller
+      - run: python -m PyInstaller --onedir --windowed --name Vardadienas --collect-data lv_namedays latvian_name_day_dashboard.py
+      - name: Check that the app starts and stays open
+        run: |
+          dist/Vardadienas.app/Contents/MacOS/Vardadienas &
+          sleep 10
+          kill $!
+      # ditto saglabā .app vajadzīgās atļaujas un saites
+      - run: ditto -c -k --keepParent dist/Vardadienas.app Vardadienas-${{ matrix.arch }}.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Vardadienas-${{ matrix.arch }}
+          path: lessons/12_final_project/live_coding/Vardadienas-${{ matrix.arch }}.zip
+          if-no-files-found: error
