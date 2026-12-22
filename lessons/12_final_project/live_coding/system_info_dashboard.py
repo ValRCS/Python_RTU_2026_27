@@ -3,11 +3,14 @@
 Palaišana:
     python system_info_dashboard.py            nolasa system_info.csv darba mapē
     python system_info_dashboard.py cits.csv   nolasa norādīto failu
-Loga apskatei ārējas bibliotēkas nav vajadzīgas. Tikai pogas "Saglabāt PNG" un
+Loga apskatei ārējas bibliotēkas nav vajadzīgas. Tikai "Saglabāt PNG" un
 "Saglabāt PDF" izmanto bibliotēku Pillow:  python -m pip install pillow
 
 Datus vispirms izveido ar:  python system_info.py --csv
-Failu nolasa vienreiz. Lai redzētu jaunus mērījumus, palaid skriptu vēlreiz.
+Ja failu nevar nolasīt, logā parādās paskaidrojums, ko darīt.
+Failu nolasa, to atverot. Lai redzētu jaunus mērījumus, atver to vēlreiz.
+
+Loga augšā ir izvēlne "Fails": atvērt CSV, saglabāt PNG vai PDF, iziet.
 
 Logā redzams:
     1. galvene - datora nosaukums, mērījumu skaits un periods;
@@ -24,7 +27,7 @@ import argparse
 # csv - datu lasīšana CSV formātā
 import csv
 
-# sys - sys.exit() programmas beigšanai un sys.platform operētājsistēmas noteikšanai
+# sys - sys.platform operētājsistēmas noteikšanai un sys.executable
 import sys
 
 # tkinter - Python standarta bibliotēka logiem un grafikai; saīsinām par tk
@@ -36,8 +39,8 @@ from datetime import datetime
 # Path - ērts veids, kā strādāt ar failu ceļiem
 from pathlib import Path
 
-# messagebox - nelieli uznirstoši ziņojumu logi
-from tkinter import messagebox
+# filedialog - faila izvēles logs; messagebox - nelieli uznirstoši ziņojumu logi
+from tkinter import filedialog, messagebox
 
 # Faila nosaukumu ņemam no system_info.py, lai tas būtu definēts tikai vienā vietā.
 # Abiem skriptiem jāatrodas vienā mapē.
@@ -419,18 +422,12 @@ def noapalota_poga(vecaks, teksts, komanda):
     return poga
 
 
-def izveidot_logu(rindas, faila_nosaukums):
-    """Izveido galveno logu ar visiem datiem un atgriež to."""
+def paradit_datus(logs, saturs, rindas):
+    """Ieliek konteinerā "saturs" galveni, kartītes, grafiku un tabulu."""
     pedeja = rindas[-1]  # indekss -1 ir saraksta pēdējais elements
 
-    logs = tk.Tk()
-    logs.title(f"Sistēmas informācija - {faila_nosaukums}")
-    logs.geometry("1000x700")
-    logs.minsize(850, 620)
-    logs.configure(bg=FONS, padx=10, pady=10)
-
     # ----- Galvene -----
-    galvene = tk.Frame(logs, bg=FONS)
+    galvene = tk.Frame(saturs, bg=FONS)
     galvene.pack(fill="x", padx=5, pady=(0, 8))
     tk.Label(
         galvene, text=pedeja[DATORS], font=FONTS_LIELS, bg=FONS, fg=TEKSTS
@@ -453,7 +450,7 @@ def izveidot_logu(rindas, faila_nosaukums):
     ).pack(side="right")
 
     # ----- Kartītes -----
-    kartites = tk.Frame(logs, bg=FONS)
+    kartites = tk.Frame(saturs, bg=FONS)
     kartites.pack(fill="x")
     # Trīs vienāda platuma kolonnas
     for kolonna in range(3):
@@ -473,21 +470,141 @@ def izveidot_logu(rindas, faila_nosaukums):
     # ----- Tabula -----
     # Tabulu pievienojam pirms grafika ar side="bottom", lai, samazinot logu,
     # saruktu grafiks, nevis pazustu tabula
-    izveidot_tabulu(logs, pedeja).pack(side="bottom", fill="x", padx=5)
+    izveidot_tabulu(saturs, pedeja).pack(side="bottom", fill="x", padx=5)
 
     # ----- Grafiks -----
-    audekls = tk.Canvas(logs, bg=KARTITE, height=200, highlightthickness=0)
+    audekls = tk.Canvas(saturs, bg=KARTITE, height=200, highlightthickness=0)
     # expand=True - grafiks aizņem visu atlikušo vietu
     audekls.pack(fill="both", expand=True, padx=5, pady=10)
     # bind() piesaista funkciju notikumam: <Configure> notiek, kad audekls
     # parādās vai maina izmēru. lambda ir īsa funkcija bez nosaukuma
     audekls.bind("<Configure>", lambda notikums: zimet_grafiku(audekls, rindas))
 
+
+def paradit_zinojumu(saturs, virsraksts, teksts):
+    """Datu vietā parāda paskaidrojumu loga vidū."""
+    zinojums = tk.Frame(saturs, bg=KARTITE, padx=30, pady=24)
+    # expand=True bez fill novieto elementu brīvās vietas vidū
+    zinojums.pack(expand=True)
+    # wraplength - platums pikseļos, pēc kura tekstu pārnes jaunā rindā
+    tk.Label(
+        zinojums,
+        text=virsraksts,
+        font=FONTS_TREKNS,
+        bg=KARTITE,
+        fg=TEKSTS,
+        wraplength=700,
+    ).pack(pady=(0, 12))
+    tk.Label(
+        zinojums,
+        text=teksts,
+        font=FONTS,
+        bg=KARTITE,
+        fg=PELEKS,
+        justify="left",
+        wraplength=700,
+    ).pack()
+
+
+def kludas_teksts(cels, kluda):
+    """Atgriež saprotamu paskaidrojumu, kāpēc failu neizdevās nolasīt."""
+    if isinstance(kluda, FileNotFoundError):
+        # resolve() atgriež pilno ceļu, lai būtu redzams, kurā mapē meklēts
+        return f"Fails nav atrasts:\n{cels.resolve()}"
+    return f"Neizdevās nolasīt failu:\n{cels.resolve()}\n\n{kluda}"
+
+
+def izveidot_logu(cels):
+    """Izveido galveno logu ar izvēlni, parāda faila datus un atgriež logu."""
+    logs = tk.Tk()
+    logs.title("Sistēmas informācija")
+    logs.geometry("1000x700")
+    logs.minsize(850, 620)
+    logs.configure(bg=FONS, padx=10, pady=10)
+
+    # Visu loga saturu liekam vienā konteinerā, lai, atverot citu failu,
+    # to varētu izdzēst un izveidot no jauna
+    saturs = tk.Frame(logs, bg=FONS)
+    saturs.pack(fill="both", expand=True)
+
+    # ----- Izvēlne -----
+    # Menu, ko piesaista logam ar menu=..., ir operētājsistēmas izvēlņu josla
+    # zem loga virsraksta. tearoff=False - izvēlni nevar "atraut" no joslas
+    josla = tk.Menu(logs)
+    izvelne = tk.Menu(josla, tearoff=False)
+    josla.add_cascade(label="Fails", menu=izvelne)
+    logs.configure(menu=josla)
+
+    def ieladet(jauns_cels):
+        """Nolasa failu un parāda tā datus. Kļūdas gadījumā logu nemaina."""
+        nonlocal saturs
+        rindas = nolasit_datus(jauns_cels)
+
+        saturs.destroy()
+        saturs = tk.Frame(logs, bg=FONS)
+        saturs.pack(fill="both", expand=True)
+        paradit_datus(logs, saturs, rindas)
+
+        logs.title(f"Sistēmas informācija - {jauns_cels.name}")
+        izvelne.entryconfigure("Saglabāt PNG", state="normal")
+        izvelne.entryconfigure("Saglabāt PDF", state="normal")
+
+    def atvert_csv():
+        izvele = filedialog.askopenfilename(
+            parent=logs,
+            title="Atvērt CSV failu",
+            initialdir=Path.cwd(),
+            filetypes=(("CSV faili", "*.csv"), ("Visi faili", "*.*")),
+        )
+        # Ja lietotājs nospiež "Atcelt", faila ceļš ir tukšs
+        if not izvele:
+            return
+        jauns_cels = Path(izvele)
+        try:
+            ieladet(jauns_cels)
+        except (OSError, ValueError, csv.Error) as kluda:
+            messagebox.showerror(
+                "Neizdevās atvērt", kludas_teksts(jauns_cels, kluda), parent=logs
+            )
+
+    izvelne.add_command(label="Atvērt CSV…", command=atvert_csv)
+    izvelne.add_separator()
+    # Kamēr datu nav, saglabāšana ir izslēgta (state="disabled")
+    izvelne.add_command(
+        label="Saglabāt PNG",
+        command=lambda: saglabat_attelu(logs, "png"),
+        state="disabled",
+    )
+    izvelne.add_command(
+        label="Saglabāt PDF",
+        command=lambda: saglabat_attelu(logs, "pdf"),
+        state="disabled",
+    )
+    izvelne.add_separator()
+    # destroy() aizver logu, un mainloop() beidzas
+    izvelne.add_command(label="Iziet", command=logs.destroy)
+
+    try:
+        ieladet(cels)
+    except (OSError, ValueError, csv.Error) as kluda:
+        # OSError - faila nav vai to nevar atvērt;
+        # ValueError - nav datu, trūkst kolonnu vai cits faila kodējums
+        paradit_zinojumu(
+            saturs,
+            "Nav datu, ko parādīt",
+            f"{kludas_teksts(cels, kluda)}\n\n"
+            "Ko darīt:\n"
+            "1. Ja CSV fails jau ir, izvēlnē Fails → Atvērt CSV… norādi to.\n"
+            "2. Ja faila vēl nav, izveido to ar komandu\n"
+            "        python system_info.py --csv\n"
+            "    un pēc tam atver ar Fails → Atvērt CSV…",
+        )
+
     return logs
 
 
 def main():
-    """Nolasa parametrus un failu, tad parāda logu."""
+    """Nolasa parametrus, tad parāda logu."""
     parseris = argparse.ArgumentParser(
         description="Parāda system_info.py CSV datus vienā logā."
     )
@@ -501,17 +618,7 @@ def main():
     )
     argumenti = parseris.parse_args()
 
-    try:
-        rindas = nolasit_datus(argumenti.fails)
-    except (OSError, ValueError, csv.Error) as kluda:
-        # OSError - faila nav vai to nevar atvērt;
-        # ValueError - nav datu, trūkst kolonnu vai cits faila kodējums
-        sys.exit(
-            f"Neizdevās nolasīt {argumenti.fails}: {kluda}\n"
-            "Datus var izveidot ar: python system_info.py --csv"
-        )
-
-    logs = izveidot_logu(rindas, argumenti.fails.name)
+    logs = izveidot_logu(argumenti.fails)
     # mainloop() rāda logu un gaida lietotāja darbības, līdz logu aizver
     logs.mainloop()
 
