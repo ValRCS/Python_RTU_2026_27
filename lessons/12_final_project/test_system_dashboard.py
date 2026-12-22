@@ -57,7 +57,10 @@ class AprekinuTests(unittest.TestCase):
 
     def test_bez_frekvences(self):
         """Dažos Mac datoros psutil.cpu_freq nemaz nav."""
-        with mock.patch.object(metrics.psutil, "cpu_freq", side_effect=AttributeError):
+        # create=True: aizstāj funkciju arī tad, ja tās šajā datorā tiešām nav
+        with mock.patch.object(
+            metrics.psutil, "cpu_freq", create=True, side_effect=AttributeError
+        ):
             self.assertIsNone(metrics.procesors()["freq_mhz"])
 
     def test_tikla_saskarnes(self):

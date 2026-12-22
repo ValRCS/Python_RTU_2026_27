@@ -25,3 +25,16 @@ jobs:
       - run: python -m pip install -r lessons/12_final_project/system_dashboard/requirements.txt
       - run: python lessons/12_final_project/system_dashboard/metrics.py
       - run: python -m unittest discover -s lessons/12_final_project -p test_system_dashboard.py -v
+      - name: TEMP cost probe
+        working-directory: lessons/12_final_project/system_dashboard
+        shell: bash
+        run: |
+          cat > /tmp/probe.py <<'P'
+          import sys,time; sys.path.insert(0,'.')
+          import metrics,sampler
+          for f in (metrics.procesors,metrics.atmina,metrics.skaititaji,metrics.procesi,metrics.procesi,metrics.diski):
+              a=time.perf_counter(); c=time.process_time(); f(); print("PROBE",f.__name__,round((time.perf_counter()-a)*1e3,1),"ms wall",round((time.process_time()-c)*1e3,1),"ms cpu")
+          m=sampler.Meritajs(); m.sakt(); time.sleep(5); c=time.process_time(); time.sleep(30)
+          print("PROBE steady % of one core",round((time.process_time()-c)/30*100,2),"cores",metrics.KODOLU_SKAITS,"procs",m.stavoklis()["processes"]["total"])
+          P
+          python "$(python -c 'import sys,os;print(os.environ.get("RUNNER_TEMP") and "/tmp/probe.py")' | sed 's#^/tmp#'"$(cygpath -m /tmp 2>/dev/null || echo /tmp)"'#')"
