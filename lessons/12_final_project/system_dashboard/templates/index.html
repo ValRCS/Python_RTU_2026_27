@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistēmas panelis</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='ikona.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {# defer: skripti sāk darbu tikai tad, kad visa lapa ir nolasīta #}
+  <script defer src="{{ url_for('static', filename='grafiki.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+{# Lapa sākumā ir tukša: skaitļus tajā ieliek dashboard.js, prasot tos /api/... #}
+<header class="galvene">
+  <div>
+    <h1>Sistēmas panelis</h1>
+    <p id="dators" class="kluss">Gatavojas pirmais mērījums…</p>
+  </div>
+  <div class="riki">
+    <span id="savienojums" class="zime" role="status">Savienojas…</span>
+    <button id="pauze" type="button" aria-pressed="false">Pauze</button>
+    <button id="tema" type="button">Tēma: auto</button>
+  </div>
+</header>
+
+<main>
+  <section class="kartites" aria-label="Pašreizējais stāvoklis">
+    <article class="panelis kartite">
+      <h2>Procesors</h2>
+      <p class="liels" id="cpu-vertiba">–</p>
+      <p class="kluss" id="cpu-papildu">&nbsp;</p>
+      <div class="sikgrafiks" id="cpu-sik"></div>
+      <p class="zime" id="cpu-zime">–</p>
+    </article>
+    <article class="panelis kartite">
+      <h2>Atmiņa (RAM)</h2>
+      <p class="liels" id="ram-vertiba">–</p>
+      <p class="kluss" id="ram-papildu">&nbsp;</p>
+      <div class="sikgrafiks" id="ram-sik"></div>
+      <p class="zime" id="ram-zime">–</p>
+    </article>
+    <article class="panelis kartite">
+      <h2>Tīkls</h2>
+      <p class="liels" id="tikls-vertiba">–</p>
+      <p class="kluss" id="tikls-papildu">&nbsp;</p>
+      <div class="sikgrafiks" id="tikls-sik"></div>
+      <p class="kluss" id="tikls-kopa">&nbsp;</p>
+    </article>
+    <article class="panelis kartite">
+      <h2 id="disks-virsraksts">Disks</h2>
+      <p class="liels" id="disks-vertiba">–</p>
+      <p class="kluss" id="disks-papildu">&nbsp;</p>
+      <div class="sikgrafiks vidu"><div class="josla" id="disks-josla"><span></span></div></div>
+      <p class="zime" id="disks-zime">–</p>
+    </article>
+  </section>
+
+  <div class="filtri">
+    <div class="segmenti" role="group" aria-label="Laika diapazons">
+      <button type="button" data-diapazons="10m" aria-pressed="true">10 minūtes</button>
+      <button type="button" data-diapazons="24h" aria-pressed="false">24 stundas</button>
+      <button type="button" data-diapazons="7d" aria-pressed="false">7 dienas</button>
+    </div>
+    <a id="csv" class="poga" href="/export.csv?range=10m">Lejupielādēt CSV</a>
+    <span id="vestures-piezime" class="kluss"></span>
+  </div>
+
+  <section id="grafiki" class="grafiki" aria-label="Vēsture">
+    <article class="panelis plats">
+      <h2>Procesors un atmiņa, %</h2>
+      <div class="grafiks augsts" id="grafiks-slodze"></div>
+      <div class="ritina">
+        <table class="statistika">
+          <thead><tr><th scope="col">Periodā</th><th scope="col">Mazākais</th><th scope="col">Vidējais</th><th scope="col">Lielākais</th><th scope="col"><abbr title="95. procentile: 95 % mērījumu nav lielāki par šo skaitli">95. proc.</abbr></th></tr></thead>
+          <tbody id="statistika"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="panelis">
+      <h2>Tīkla ātrums</h2>
+      <div class="grafiks" id="grafiks-tikls"></div>
+    </article>
+    <article class="panelis">
+      <h2>Diska ātrums</h2>
+      <div class="grafiks" id="grafiks-disks"></div>
+    </article>
+    <details class="panelis plats">
+      <summary>Grafiku dati tabulā</summary>
+      <div class="ritina">
+        <table>
+          <thead><tr><th scope="col">Laiks</th><th scope="col">CPU</th><th scope="col">RAM</th><th scope="col">Lejup</th><th scope="col">Augšup</th><th scope="col">Lasa</th><th scope="col">Raksta</th></tr></thead>
+          <tbody id="datu-tabula"></tbody>
+        </table>
+      </div>
+      <p class="kluss">Ne vairāk kā 20 vienmērīgi izvēlēti punkti. Visi dati ir CSV failā.</p>
+    </details>
+  </section>
+
+  <section class="grafiki" aria-label="Sīkāka informācija">
+    <article class="panelis">
+      <div class="virsraksta-rinda">
+        <h2>Aktīvākie procesi</h2>
+        <div class="segmenti" role="group" aria-label="Kārtot procesus">
+          <button type="button" data-kartot="cpu" aria-pressed="true">Pēc CPU</button>
+          <button type="button" data-kartot="ram" aria-pressed="false">Pēc RAM</button>
+        </div>
+      </div>
+      <table class="procesi">
+        <thead><tr><th scope="col">Nosaukums</th><th scope="col">CPU</th><th scope="col">RAM</th></tr></thead>
+        <tbody id="procesi"></tbody>
+      </table>
+      <p class="kluss" id="procesi-kopa">&nbsp;</p>
+    </article>
+    <div class="kolonna">
+      <article class="panelis">
+        <h2>Loģiskie kodoli</h2>
+        <div id="kodoli" class="kodoli"></div>
+      </article>
+      <article class="panelis">
+        <h2>Diski</h2>
+        <div id="diski"></div>
+      </article>
+      <article class="panelis" id="baterija" hidden>
+        <h2>Baterija</h2>
+        <div class="disks"><p id="baterija-teksts"></p><div class="josla" id="baterija-josla"><span></span></div></div>
+      </article>
+    </div>
+    <article class="panelis plats">
+      <div class="virsraksta-rinda">
+        <h2>Par šo datoru</h2>
+        <button id="radit-privato" type="button" aria-pressed="false">Rādīt datora nosaukumu un ceļus</button>
+      </div>
+      <dl id="info" class="info"></dl>
+      <p class="kluss" id="pasa-paterins">&nbsp;</p>
+    </article>
+  </section>
+</main>
+<noscript><p class="panelis">Šai lapai nepieciešams JavaScript. Dati JSON formātā: <a href="/api/live">/api/live</a></p></noscript>
+</body>
+</html>

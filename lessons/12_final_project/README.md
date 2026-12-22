@@ -31,6 +31,14 @@ python lessons/12_final_project/01_expense_summary.py datasets/expenses_invalid.
 ```
 2 derīgas rindas (5.75 EUR), 4 noraidītas, exit code 2; negatīvas summas neatbalsta šī projekta politika. Nederīgs fails vai shēma: exit code 1.
 
+## Papildu projekts: sistēmas panelis
+[system_dashboard](system_dashboard/README.md) — Flask lietotne, kas tiešraidē rāda procesora, atmiņas, disku, tīkla un procesu datus un glabā vēsturi SQLite. Vajag flask un psutil.
+```bash
+python -m pip install -r lessons/12_final_project/system_dashboard/requirements.txt
+python lessons/12_final_project/system_dashboard/app.py
+```
+Atver http://127.0.0.1:5050/.
+
 ## Notebook — lokāli un Colab
 - [Kursa atkārtojums](00_python_course_review.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/00_python_course_review.ipynb)
 - [Datu apstrādes cikls](01_complete_data_pipeline.ipynb) · [Colab](https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb)
