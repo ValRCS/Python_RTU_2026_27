@@ -6,7 +6,7 @@ Praktisks **12 nodarbību Python kurss iesācējiem**. Priekšzināšanas progra
 
 > Šis repozitorijs ir **studentiem paredzētā 2026/27 kursa darba vide**. 12 lekciju plāns ir pamats; uzdevumi un papildu materiāli tiks papildināti kursa gaitā. Nākamā gada kursam laika grafiks būs atsevišķs, neatkarīgi no kopīgajiem mācību materiāliem.
 
-**Interaktīvā mācību vietne (GitHub Pages):** https://valrcs.github.io/Python_RTU_2026_27/ — 1.–12. nodarbības skaidrojumi, demonstrācijas un pašpārbaude. Noslēguma mini-projekti: [12. nodarbība](https://valrcs.github.io/Python_RTU_2026_27/lessons/12-final-project/). Publicēšanai jāieslēdz GitHub Pages no `main` / `docs`.
+**Interaktīvā mācību vietne (GitHub Pages):** https://valrcs.github.io/Python_RTU_2026_27/ — 1.–12. nodarbības skaidrojumi, demonstrācijas un pašpārbaude. Noslēguma mini-projekti: [12. nodarbība](https://valrcs.github.io/Python_RTU_2026_27/lessons/12-final-project/).
 
 ## Sāc šeit
 
@@ -40,12 +40,12 @@ Praktisks **12 nodarbību Python kurss iesācējiem**. Priekšzināšanas progra
 - Sākumā lietosim **lokāli uzstādītu Python** un vienkāršus `.py` failus. IDLE darbojas kā viegla iesācēju vide; Visual Studio Code ir izvēles iespēja.
 - Vēlāk iepazīsim **Jupyter un Google Colab** datu, JSON un API uzdevumiem: [Colab ceļvedis](setup/colab.md).
 - Sākuma nodarbībām pietiek ar Python **standarta bibliotēku**. Nav jāinstalē visi iespējamie `pip` pakotņu saraksti pirmajā dienā.
-- Katrā nodarbībā ir mērķi, neliels praktisks darbs un pašpārbaudes uzdevums. Daļa turpmāko nodarbību lapu pašlaik ir **plāns**, nevis jau pabeigts lekcijas konspekts.
+- Katrā nodarbībā ir mērķi, neliels praktisks darbs un pašpārbaudes uzdevums.
 
 ## Repozitorija saturs
 
 - [setup/](setup/README.md) — Windows, macOS, Linux, Colab, biežākās kļūdas
-- [lessons/](lessons/01_getting_started/README.md) — 12 nodarbības, pirmie piemēri un turpmāko tēmu aprises
+- [lessons/](lessons/01_getting_started/README.md) — 12 nodarbību konspekti un piemēri
 - [exercises/](exercises/README.md) — uzdevumi un sagaidāmie rezultāti
 - [datasets/](datasets/README.md) — mazi, reproducējami treniņdati
 - [projects/](projects/README.md) — mini-projekts un vērtēšanas kritēriji

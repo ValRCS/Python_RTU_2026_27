@@ -115,9 +115,7 @@
                   <span id="topic-lang">Python</span>
                   <button type="button" data-copy="topic-code">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="topic-code"></code>
-                </pre>
+                <pre><code id="topic-code"></code></pre>
               </div>
               <p id="topic-question"></p>
               <details id="topic-details">
@@ -217,12 +215,10 @@
                 <span>Python</span>
                 <button type="button" data-copy="sample-1">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-1">bread = 215
+              <pre><code id="sample-1">bread = 215
 ticket = 150
 milk = 165
-print(bread + ticket + milk)</code>
-              </pre>
+print(bread + ticket + milk)</code></pre>
             </div>
             <p>Viens saraksts ļauj apstrādāt arī ceturto pirkumu, nemainot ciklu. Izseko mainīgajam <code>total</code>. Tā vērtība mainās no 0 uz 215, 365 un 530.</p>
             <div class="code-box">
@@ -230,13 +226,11 @@ print(bread + ticket + milk)</code>
                 <span>Python</span>
                 <button type="button" data-copy="sample-2">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-2">amounts = [215, 150, 165]
+              <pre><code id="sample-2">amounts = [215, 150, 165]
 total = 0
 for amount in amounts:
     total += amount
-print(total)</code>
-              </pre>
+print(total)</code></pre>
             </div>
             <h3>Kā to pašu aprēķināt citai nedēļai?</h3>
             <p>Nosauc aprēķinu. Funkcija atdod skaitli ar <code>return</code>, tādēļ to varēsim izmantot gan testā, gan atskaitē. <code>assert</code> pārtrauc izpildi, ja pārbaude neizdodas.</p>
@@ -245,15 +239,13 @@ print(total)</code>
                 <span>Python</span>
                 <button type="button" data-copy="sample-3">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-3">def calculate_total(amounts):
+              <pre><code id="sample-3">def calculate_total(amounts):
     return sum(amounts)
 
 
 amounts = [215, 150, 165]
 print(calculate_total(amounts))
-assert calculate_total([]) == 0</code>
-              </pre>
+assert calculate_total([]) == 0</code></pre>
             </div>
             <p>Pievieno 100 centus un paredzi jauno rezultātu. Tad atjauno sākuma datus. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/01_variables.py">01_variables.py</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/02_loop.py">02_loop.py</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/03_function.py">03_function.py</a>
             </p>
@@ -303,8 +295,7 @@ assert calculate_total([]) == 0</code>
                 <span>Python</span>
                 <button type="button" data-copy="sample-4">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-4">records = [
+              <pre><code id="sample-4">records = [
     {"category": "food", "amount_cents": 215},
     {"category": "transport", "amount_cents": 150},
     {"category": "food", "amount_cents": 165},
@@ -321,8 +312,7 @@ def summarize(records):
 
 totals = summarize(records)
 print(totals)
-print(sum(totals.values()))</code>
-              </pre>
+print(sum(totals.values()))</code></pre>
             </div>
             <p>Ja kategorija vēl nav sastapta, <code>get(key, 0)</code> dod sākuma vērtību 0. Kad pienāk piens, pārtikas summa pieaug no 215 līdz 380. <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/04_categories.py">04_categories.py</a>
             </p>
@@ -364,15 +354,14 @@ print(sum(totals.values()))</code>
           </section>
           <section id="files">
             <h2>5. No datiem līdz atskaitei</h2>
-            <p>Pirmās trīs rindas failā <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">expenses.csv</a> jau pazīsti. Visās desmit rindās kopā ir 3500 centi. Saglabā CSV blakus <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/05_csv.py">05_csv.py</a> vai izmanto <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Colab ar iebūvētiem datiem</a>. Skripts prot atrast arī repozitorija kopiju.</p>
+            <p>Pirmās trīs rindas failā <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/datasets/expenses.csv">expenses.csv</a> jau pazīsti. Visās desmit rindās kopā ir 3500 centi. Saglabā CSV blakus <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/05_csv.py">05_csv.py</a> vai izmanto <a href="https://colab.research.google.com/github/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/01_complete_data_pipeline.ipynb">Colab ar iebūvētiem datiem</a>. Skripts prot atrast arī repozitorija kopiju. Ja raksti savā <code>izdevumi.py</code>, saglabā CSV tajā pašā mapē.</p>
             <p>Faila laukus saņemam kā tekstu. Šis fragments pieņem, ka summas jau pārbaudītas. Funkciju <code>summarize</code> pārņemam no iepriekšējā soļa.</p>
             <div class="code-box">
               <div class="code-toolbar">
                 <span>Python</span>
                 <button type="button" data-copy="sample-5">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-5">import csv
+              <pre><code id="sample-5">import csv
 from decimal import Decimal
 from pathlib import Path
 
@@ -387,8 +376,7 @@ with path.open(encoding="utf-8-sig", newline="") as stream:
         records.append({"category": row["category"], "amount_cents": cents})
 
 
-print(summarize(records))</code>
-              </pre>
+print(summarize(records))</code></pre>
             </div>
             <p>Salīdzini ar savu rezultātu. Grāmatām iztērēti 1560, pārtikai 1350, mājsaimniecībai 290 un transportam 300 centi.</p>
             <h3>Ko darīt, ja cena nav skaitlis?</h3>
@@ -444,20 +432,16 @@ print(summarize(records))</code>
                   <span>Python fragments</span>
                   <button type="button" data-copy="sample-6">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-6">records, errors = load_expenses(args.csv)
+                <pre><code id="sample-6">records, errors = load_expenses(args.csv)
 for category, cents in summarize(records).items():
-    print(category, euros(cents))</code>
-                </pre>
+    print(category, euros(cents))</code></pre>
               </div>
               <div class="code-box">
                 <div class="code-toolbar">
                   <span>Terminālis</span>
                   <button type="button" data-copy="sample-7">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-7">python lessons/12_final_project/01_expense_summary.py</code>
-                </pre>
+                <pre><code id="sample-7">python lessons/12_final_project/01_expense_summary.py</code></pre>
               </div>
               <p>10 rindas, kopā 35.00 EUR. Pievieno komandai datasets/expenses_invalid.csv un salīdzini kļūdas.</p>
             </details>
@@ -470,19 +454,15 @@ for category, cents in summarize(records).items():
                   <span>Python fragments</span>
                   <button type="button" data-copy="sample-8">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-8">summary = frame.groupby("category", as_index=False)["amount_cents"].sum()</code>
-                </pre>
+                <pre><code id="sample-8">summary = frame.groupby("category", as_index=False)["amount_cents"].sum()</code></pre>
               </div>
               <div class="code-box">
                 <div class="code-toolbar">
                   <span>Terminālis</span>
                   <button type="button" data-copy="sample-9">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-9">python -m pip install -r lessons/12_final_project/requirements-analysis.txt
-python lessons/12_final_project/02_expense_report.py</code>
-                </pre>
+                <pre><code id="sample-9">python -m pip install -r lessons/12_final_project/requirements-analysis.txt
+python lessons/12_final_project/02_expense_report.py</code></pre>
               </div>
               <p>output/lesson12/expenses_report.xlsx satur lapas Dati un Kopsavilkums.</p>
             </details>
@@ -495,19 +475,15 @@ python lessons/12_final_project/02_expense_report.py</code>
                   <span>SQL fragments</span>
                   <button type="button" data-copy="sample-10">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-10">SELECT category, SUM(amount_cents)
-FROM expenses GROUP BY category;</code>
-                </pre>
+                <pre><code id="sample-10">SELECT category, SUM(amount_cents)
+FROM expenses GROUP BY category;</code></pre>
               </div>
               <div class="code-box">
                 <div class="code-toolbar">
                   <span>Terminālis</span>
                   <button type="button" data-copy="sample-11">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-11">python lessons/12_final_project/03_expense_database.py</code>
-                </pre>
+                <pre><code id="sample-11">python lessons/12_final_project/03_expense_database.py</code></pre>
               </div>
               <p>output/lesson12/expenses.db. Atkārtots imports aizstāj mācību tabulas saturu. Pēc divām palaišanām joprojām ir 10 rindas.</p>
             </details>
@@ -520,21 +496,17 @@ FROM expenses GROUP BY category;</code>
                   <span>Python fragments</span>
                   <button type="button" data-copy="sample-12">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-12">@app.get("/api/summary")
+                <pre><code id="sample-12">@app.get("/api/summary")
 def api_summary():
-    return report()</code>
-                </pre>
+    return report()</code></pre>
               </div>
               <div class="code-box">
                 <div class="code-toolbar">
                   <span>Terminālis</span>
                   <button type="button" data-copy="sample-13">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-13">python -m pip install -r lessons/12_final_project/expense_dashboard/requirements.txt
-python lessons/12_final_project/expense_dashboard/app.py</code>
-                </pre>
+                <pre><code id="sample-13">python -m pip install -r lessons/12_final_project/expense_dashboard/requirements.txt
+python lessons/12_final_project/expense_dashboard/app.py</code></pre>
               </div>
               <p>Atver http://127.0.0.1:5000/ un pēc tam /api/summary?category=food tajā pašā serverī. Pieci pirkumi, 1350 centi. Apturi ar Ctrl+C.</p>
             </details>
@@ -658,8 +630,7 @@ python lessons/12_final_project/expense_dashboard/app.py</code>
                 <span>Python</span>
                 <button type="button" data-copy="sample-14">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-14">class Expense:
+              <pre><code id="sample-14">class Expense:
     def __init__(self, category, cents):
         self.category = category
         self.cents = cents
@@ -669,8 +640,7 @@ python lessons/12_final_project/expense_dashboard/app.py</code>
 
 
 bread = Expense("food", 215)
-print(bread.category, bread.euros())</code>
-              </pre>
+print(bread.category, bread.euros())</code></pre>
             </div>
             <p>
               <code>bread</code> ir viena klasei <code>Expense</code> piederoša instance. <code>__init__</code> piešķir atribūtus, <code>self</code> apzīmē šo konkrēto objektu. Izveido biļeti par 150 centiem. Ko atgriezīs tās metode <code>euros()</code>? <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/live_coding/steps/07_object.py">07_object.py</a>
@@ -728,11 +698,9 @@ print(bread.category, bread.euros())</code>
                 <span>Python</span>
                 <button type="button" data-copy="sample-15">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-15">assert calculate_total([215, 150, 165]) == 530
+              <pre><code id="sample-15">assert calculate_total([215, 150, 165]) == 530
 assert calculate_total([215]) == 215
-assert calculate_total([]) == 0</code>
-              </pre>
+assert calculate_total([]) == 0</code></pre>
             </div>
             <p>Simulatorā apzināti izvēlies kļūdaino funkciju un salīdzini trīs pārbaužu rezultātus.</p>
             <div class="exercise">
@@ -760,9 +728,7 @@ assert calculate_total([]) == 0</code>
                   <span>Terminālis</span>
                   <button type="button" data-copy="sample-16">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-16">python lessons/12_final_project/live_coding/04_testing_live.py</code>
-                </pre>
+                <pre><code id="sample-16">python lessons/12_final_project/live_coding/04_testing_live.py</code></pre>
               </div>
             </details>
             <details class="deeper">
@@ -792,9 +758,7 @@ assert calculate_total([]) == 0</code>
                 <span>Terminālis</span>
                 <button type="button" data-copy="sample-17">Kopēt</button>
               </div>
-              <pre>
-                <code id="sample-17">python lessons/12_final_project/01_expense_summary.py</code>
-              </pre>
+              <pre><code id="sample-17">python lessons/12_final_project/01_expense_summary.py</code></pre>
             </div>
             <p>
               <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/projects/TEMPLATE.md">README sagatave</a> · <a href="https://github.com/ValRCS/Python_RTU_2026_27/blob/main/lessons/12_final_project/README.md">Pilnas palaišanas instrukcijas</a>
@@ -811,20 +775,16 @@ assert calculate_total([]) == 0</code>
                   <span>Windows PowerShell</span>
                   <button type="button" data-copy="sample-18">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-18">python -m venv .venv
-.\.venv\Scripts\Activate.ps1</code>
-                </pre>
+                <pre><code id="sample-18">python -m venv .venv
+.\.venv\Scripts\Activate.ps1</code></pre>
               </div>
               <div class="code-box">
                 <div class="code-toolbar">
                   <span>macOS / Linux</span>
                   <button type="button" data-copy="sample-19">Kopēt</button>
                 </div>
-                <pre>
-                  <code id="sample-19">python3 -m venv .venv
-source .venv/bin/activate</code>
-                </pre>
+                <pre><code id="sample-19">python3 -m venv .venv
+source .venv/bin/activate</code></pre>
               </div>
             </details>
             <div class="exercise l12-quiz" data-answer="0" data-explanation="Pārbaude atklāj trūkstošus failus un atkarības.">
@@ -1132,7 +1092,7 @@ source .venv/bin/activate</code>
                 <p>
                   <a href="https://flask.palletsprojects.com/en/stable/tutorial/">Flask</a> · <a href="https://docs.djangoproject.com/">Django</a>
                 </p>
-                <p>Vēlāk — fastapi un api shēmas.</p>
+                <p>Vēlāk — FastAPI un API shēmas.</p>
               </details>
               <details>
                 <summary>MI un mašīnmācīšanās</summary>
